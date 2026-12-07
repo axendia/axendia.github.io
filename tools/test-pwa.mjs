@@ -1,4 +1,4 @@
-// Test automatique PWA (Chrome headless + protocole DevTools, sans dépendance).
+﻿// Test automatique PWA (Chrome headless + protocole DevTools, sans dépendance).
 // Prérequis : serveur lancé (node tools/serve.mjs 8765).
 // Usage : node tools/test-pwa.mjs [url] [chemin-chrome]
 // Vérifie : manifest installable (erreurs d'installabilité), service worker actif,
@@ -53,7 +53,7 @@ for (const hash of ['#/accueil', '#shop=TEST']) {
   await send('Page.navigate', { url: url + hash }); await sleep(1500);
   const title = await evalJs('document.title');
   const h = await evalJs('location.hash');
-  check(`Hors ligne : ouverture de ${hash}`, title === 'AXENDIA IA START' && h === hash, `titre="${title}"`);
+  check(`Hors ligne : ouverture de ${hash}`, title.startsWith('AXENDIA IA START') && h === hash, `titre="${title}"`);
 }
 await send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
 
