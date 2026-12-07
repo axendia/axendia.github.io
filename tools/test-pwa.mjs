@@ -1,4 +1,4 @@
-﻿// Test automatique PWA (Chrome headless + protocole DevTools, sans dépendance).
+// Test automatique PWA (Chrome headless + protocole DevTools, sans dépendance).
 // Prérequis : serveur lancé (node tools/serve.mjs 8765).
 // Usage : node tools/test-pwa.mjs [url] [chemin-chrome]
 // Vérifie : manifest installable (erreurs d'installabilité), service worker actif,
@@ -40,13 +40,13 @@ check('Manifest installable (aucune erreur)', errs.length === 0, errs.map((e) =>
 const man = await send('Page.getAppManifest');
 check('Manifest lu sans erreur', man.result && !(man.result.errors || []).length && /AXENDIA IA START/.test(man.result.data || ''));
 
-const sw = await evalJs(`navigator.serviceWorker.ready.then(r => r.active && r.active.state)`);
+const sw = await evalJs(`navigator.serviceWorker.ready.then(r => r.active.state === 'activated' ? 'activated' : new Promise(ok => r.active.addEventListener('statechange', e => ok(e.target.state))))`);
 check('Service worker actif', sw === 'activated', String(sw));
 await evalJs(`new Promise(r => navigator.serviceWorker.controller ? r() : navigator.serviceWorker.addEventListener('controllerchange', r))`);
 // Recharger une fois pour que la page soit contrôlée par le SW.
 await send('Page.reload'); await sleep(1500);
 const cached = await evalJs(`caches.keys().then(k => caches.open(k[0]).then(c => c.keys())).then(r => r.map(x => new URL(x.url).pathname))`);
-check('Fichiers en cache', Array.isArray(cached) && cached.includes('/index.html') && cached.some((p) => p.endsWith('icon-512.png')), JSON.stringify(cached));
+check('Fichiers en cache', Array.isArray(cached) && cached.some((p) => p.endsWith('/index.html')) && cached.some((p) => p.endsWith('icon-512.png')), JSON.stringify(cached));
 
 await send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
 for (const hash of ['#/accueil', '#shop=TEST']) {

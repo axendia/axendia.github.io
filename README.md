@@ -9,12 +9,11 @@ Projet **distinct** de VAINQUEUR IA (aucun fichier de VAINQUEUR IA n'est utilis�
 | `manifest.json` (nom, `#0B3A26`, icônes 192/512 any + maskable) | Fait, vérifié : Chrome ne signale **aucune** erreur d'installabilité |
 | `sw.js` (hors ligne, réseau d'abord pour la page, cache pour le reste) | Fait, vérifié : actif, mise en cache, ouverture **hors ligne** de `#/accueil` et `#shop=…` |
 | Icônes PNG (« AX » or sur vert) | Faites |
-| Injection dans le HTML v1 | Script prêt — **fichier v1 pas encore reçu** |
-| Hébergement HTTPS | En attente de l'accord du Dr Gbaguidi |
-| QR code du lien définitif | Après choix du lien définitif |
+| Injection dans le HTML v1 | Faite (seules des balises ajoutées, logique inchangée) |
+| Préproduction HTTPS (GitHub Pages) | **En ligne** : https://azgbaguidi-alt.github.io/axendia-ia-start/ — 6/6 vérifications réussies sur ce lien (Chrome sans écran, PC) |
+| QR code d'accès (préproduction) | `livrables/qr-acces-preproduction.png` et `livrables/affiche-acces-preproduction.png` — **scan sur téléphone à faire** |
+| Lien définitif | En attente de l'accord du Dr Gbaguidi |
 | Tests sur vrais téléphones Android | À faire (voir `RAPPORT_TESTS_TELEPHONES.md`) |
-
-Les vérifications ci-dessus ont été faites sur une **page de test**, pas encore sur l'application v1.
 
 ## Hébergement retenu : GitHub Pages
 
