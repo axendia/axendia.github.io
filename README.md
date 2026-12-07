@@ -10,9 +10,9 @@ Projet **distinct** de VAINQUEUR IA (aucun fichier de VAINQUEUR IA n'est utilis�
 | `sw.js` (hors ligne, réseau d'abord pour la page, cache pour le reste) | Fait, vérifié : actif, mise en cache, ouverture **hors ligne** de `#/accueil` et `#shop=…` |
 | Icônes PNG (« AX » or sur vert) | Faites |
 | Injection dans le HTML v1 | Faite (seules des balises ajoutées, logique inchangée) |
-| Préproduction HTTPS (GitHub Pages) | **En ligne** : https://azgbaguidi-alt.github.io/axendia-ia-start/ — 6/6 vérifications réussies sur ce lien (Chrome sans écran, PC) |
-| QR code d'accès (préproduction) | `livrables/qr-acces-preproduction.png` et `livrables/affiche-acces-preproduction.png` — **scan sur téléphone à faire** |
-| Lien définitif | En attente de l'accord du Dr Gbaguidi |
+| Lien (GitHub Pages, organisation `axendia`, dépôt `axendia.github.io`) | **En ligne** : https://axendia.github.io/ — 6/6 vérifications réussies sur ce lien (Chrome sans écran, PC) |
+| QR code d'accès | `livrables/qr-acces.png` et `livrables/affiche-acces.png` — **scan sur téléphone à faire** |
+| Lien définitif | Lien retenu : https://axendia.github.io/ — ne plus le changer après la formation |
 | Tests sur vrais téléphones Android | À faire (voir `RAPPORT_TESTS_TELEPHONES.md`) |
 
 ## Hébergement retenu : GitHub Pages
