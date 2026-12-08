@@ -33,8 +33,8 @@ await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, devi
 // Profil de test (données locales du navigateur de test uniquement)
 await send('Page.navigate', { url: url + 'manifest.json' }); await sleep(800);
 await ev(`localStorage.setItem('axendia-start-v1', JSON.stringify({consent:true, profil:{prenom:'Awa',nom:'Test',activite:'Awa Beauté',secteur:'',produit:'Savon',pays:'225',tel:'0708091011',ville:'Abidjan',logo:''}, act:{slogan:'',description:'',cible:'',argument:'',offre:'',existe:false}, fb:{lien:''}, produits:[], clients:[], defi:{}, compteurs:{affiches:0}, cree:Date.now()}))`);
-await send('Page.navigate', { url: url + '#/accueil' }); await sleep(2000); await fermerInvite();
-check('Accueil : tuile « Mes 4 essentiels » présente', await ev(`!!document.querySelector('a[href="#/essentiels"]') || /Mes 4 essentiels/.test(document.body.innerText)`));
+await send('Page.navigate', { url: url + '#/accueil' }); await ev(`new Promise(r => { const t0 = Date.now(); (function w(){ if (/Mes 4 essentiels|Mon défi/.test(document.body.innerText) || Date.now() - t0 > 10000) r(); else setTimeout(w, 200); })(); })`); await sleep(1300); await fermerInvite();
+check('Accueil : tuile « Mes 4 essentiels » présente', await ev(`!!document.querySelector('a[href="#/essentiels"]') || /Mes 4 essentiels/.test(document.body.innerText)`), await ev(`location.href + ' | ' + ((document.querySelector('h1,h2,h3')||{}).textContent||'') + ' | stockage: ' + (localStorage.getItem('axendia-start-v1')||'vide').slice(0,40)`));
 await shot('v12-1-accueil.png');
 
 await send('Page.navigate', { url: url + '#/essentiels' }); await sleep(1200); await fermerInvite();
