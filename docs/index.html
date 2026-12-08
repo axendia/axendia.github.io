@@ -66,6 +66,22 @@ textarea.out{background:#FBF8EE}
 .shop .prod h3{font-size:19px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#15301F;color:#fff;padding:12px 18px;border-radius:24px;font-weight:600;transition:transform .25s;z-index:20;max-width:90%}
 .toast.show{transform:translateX(-50%) translateY(0)}
+.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+.warn{color:#9B2C1E;font-size:13px;font-weight:600;margin:4px 0 8px;min-height:0}.warn:empty{display:none}
+.price{font-size:24px;font-weight:800;color:var(--g);margin:0 0 4px}
+.acc{background:linear-gradient(135deg,#0B3A26,#14553A);color:#fff}.acc h3{color:#E8C65A}
+.big-acc{font-size:22px;font-weight:800;line-height:1.3;margin:4px 0 12px}
+.plans{padding-left:20px;margin:0 0 10px}.plans li{margin:0 0 10px;font-size:15px}
+hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
+#pr{position:fixed;inset:0;background:#06140D;color:#fff;z-index:30;display:flex;flex-direction:column;padding:16px}
+.pr-top{display:flex;justify-content:space-between;align-items:center;color:#E8C65A;font-weight:700}
+.pr-top button{background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+.pr-act{color:#E8C65A;font-size:15px;margin:18px 0 0;min-height:40px}
+.pr-txt{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:34px;font-weight:800;line-height:1.35;padding:0 6px}
+.pr-bar{height:8px;background:#1E3A2B;border-radius:4px;overflow:hidden;margin:10px 0}.pr-bar i{display:block;height:100%;width:0;background:#D9A82B}
+.pr-ctl{display:flex;gap:10px}.pr-ctl button{flex:1;padding:14px;border-radius:14px;border:0;font:inherit;font-weight:700;font-size:16px;background:#D9A82B;color:#0B3A26;cursor:pointer}.pr-ctl button+button{background:#1E3A2B;color:#fff}
+.acc .btn:not(.sec){background:#D9A82B;color:#0B3A26}
+.acc .btn.sec{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4)}
 </style>
 <!-- PWA-START -->
 <link rel="manifest" href="manifest.json">
@@ -1338,7 +1354,7 @@ module.exports = QRCode;
 
 return module.exports;})();
 var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){var q=new QRCode(-1,EC[level||'M']);q.addData(text);q.make();return q;};})();</script>
-<script>/* AXENDIA IA START — v1 (sans serveur). Données stockées sur l'appareil de l'utilisateur. */
+<script>/* AXENDIA IA START — v1.2 (sans serveur). Données stockées sur l'appareil de l'utilisateur. */
 (function () {
   'use strict';
 
@@ -1585,8 +1601,128 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
     return { tot: tot, ok: ok, pct: Math.round(ok * 100 / tot) };
   }
 
+
+  // ---------- Les 4 essentiels (catalogue maître v1 — grille Forever CI du 17/11/2026) ----------
+  var GRILLE = 'grille du 17/11/2026';
+  var ESSENTIELS = [
+    {
+      id: 'lips', code: '022', emoji: '💋', nom: 'Baume à lèvres Aloe Lips (4,25 g)', court: 'Aloe Lips', prix: 3500, motcode: 'LIPS', affiche: 'Aloe vera, jojoba et cire d\'abeille. Format de poche.',
+      desc: 'Baume à lèvres à l\'aloe vera et au jojoba, à garder partout pour des lèvres douces même quand l\'air est sec.',
+      conseil: 'Le produit idéal pour ta première vente : petit prix, besoin de saison, tout le monde en utilise.',
+      question: 'Avez-vous souvent les lèvres sèches en cette saison ?',
+      accroches: ['Harmattan 1 – Tes lèvres 0 💋', 'Le petit baume qui vit dans ta poche', 'Le cadeau à moins de 5 000 F qui fait plaisir', 'Des lèvres douces, même quand l\'air est sec', '3 500 F pour oublier les lèvres qui tirent'],
+      statuts: [
+        'L\'harmattan est là et tes lèvres le sentent déjà ? 😬 J\'ai le baume Aloe Lips à l\'aloe vera et au jojoba. Il tient dans la poche, il te suit partout. 3 500 F seulement. Écris-moi LIPS 💋',
+        'Petit cadeau, grand effet 🎁 Le baume Aloe Lips, c\'est l\'attention à moins de 5 000 F que tout le monde utilise. Pour ta sœur, ta collègue, ton ami. 3 500 F. Écris-moi LIPS.'
+      ],
+      vous: 'Bonjour 😊 Avec l\'harmattan, les lèvres sèchent vite. Je vous propose le baume Aloe Lips à l\'aloe vera et au jojoba, qui tient dans la poche. 3 500 FCFA. Je vous en garde un ?',
+      tu: 'Avec l\'harmattan, les lèvres sèchent vite 😬 J\'ai le baume à l\'aloès et au jojoba, il tient dans la poche. Seulement 3 500 FCFA ! Je t\'en garde un ?',
+      video: [
+        ['0 à 3 s', 'Gros plan : tu sors le baume de ta poche.', 'Texte à l\'écran : « Harmattan 1 – Tes lèvres 0 »', ''],
+        ['3 à 10 s', 'Tu appliques le baume en souriant.', '', 'Avec l\'harmattan, mes lèvres sèchent vite. Moi, j\'ai toujours mon baume à l\'aloe vera dans la poche.'],
+        ['10 à 15 s', 'Tu montres le baume à la caméra.', '', '3 500 francs. Écris-moi LIPS sur WhatsApp !']
+      ],
+      precautions: 'Ne pas utiliser en cas d\'allergie connue à un ingrédient (aloe vera, jojoba, cire d\'abeille).',
+      interdit: 'Ne dis jamais qu\'il protège du soleil, soigne l\'herpès ou les boutons de fièvre, ou cicatrise les gerçures.'
+    },
+    {
+      id: 'bright', code: '028', emoji: '😁', nom: 'Gel dentaire Forever Bright (130 g)', court: 'Forever Bright', prix: 7000, motcode: 'SOURIRE', affiche: 'Aloe vera et propolis, goût menthe fraîche.',
+      desc: 'Gel dentaire à l\'aloe vera et à la propolis, goût menthe, pour une bouche propre et une haleine fraîche.',
+      conseil: 'Un produit de tous les jours : propose-le à ceux qui aiment la fraîcheur de la menthe.',
+      question: 'Quel goût et quelle sensation recherchez-vous dans votre dentifrice ?',
+      accroches: ['La première chose qu\'on voit de toi : ton sourire', 'Réveil à la menthe fraîche 😁', 'Aloe vera + propolis : ton dentifrice change de niveau', 'Une haleine fraîche pour tes rendez-vous', 'Le geste du matin qui donne confiance'],
+      statuts: [
+        'Entretien, rendez-vous, réunion… On remarque d\'abord ton sourire 😁 Forever Bright, le gel dentaire à l\'aloe vera et à la propolis, goût menthe fraîche. 7 000 F. Écris-moi SOURIRE.',
+        'Mon secret du matin ? Un brossage au gel à l\'aloe vera et à la propolis. Bouche propre, haleine fraîche, bonne humeur. 7 000 F le tube de 130 g. Écris-moi SOURIRE 🌿'
+      ],
+      vous: 'Bonjour 😊 Connaissez-vous le gel dentaire à l\'aloe vera et à la propolis ? Goût menthe et haleine fraîche dès le matin. 130 g, 7 000 FCFA. Je vous en réserve un ?',
+      tu: 'Tu connais le gel dentaire à l\'aloès et à la propolis ? Goût menthe, bouche bien fraîche 😁 7 000 FCFA. Tu en veux un ?',
+      video: [
+        ['0 à 3 s', 'Gros plan : le tube, puis le gel déposé sur la brosse.', 'Texte à l\'écran : « Réveil à la menthe fraîche »', ''],
+        ['3 à 10 s', 'Tu te tournes vers la caméra, la brosse à la main.', '', 'Le matin, j\'utilise un gel dentaire à l\'aloe vera et à la propolis. Goût menthe, bouche bien fraîche.'],
+        ['10 à 15 s', 'Grand sourire à la caméra, le tube à côté du visage.', '', '7 000 francs. Écris-moi SOURIRE sur WhatsApp !']
+      ],
+      precautions: 'Sans fluor : ce n\'est pas un avantage santé (le fluor aide à prévenir les caries). Pour un enfant, avis du dentiste. Pas pour les personnes allergiques à la propolis. Recracher, ne pas avaler.',
+      interdit: 'Ne dis jamais qu\'il soigne ou prévient les caries, les douleurs, les saignements ou les maladies des gencives, ni qu\'il blanchit les dents.'
+    },
+    {
+      id: 'shield', code: '067', emoji: '😎', nom: 'Déodorant Aloe Ever-Shield (92,1 g)', court: 'Aloe Ever-Shield', prix: 7000, motcode: 'FRAIS', affiche: 'Sans alcool ni sels d\'aluminium. Parfum discret.',
+      desc: 'Déodorant stick à l\'aloe vera, sans alcool ni sels d\'aluminium, au parfum frais et discret, formulé pour ne pas tacher les vêtements.',
+      conseil: 'Parle aux étudiants, aux sportifs et à ceux qui bougent toute la journée.',
+      question: 'Recherchez-vous un déodorant au parfum discret et facile à emporter ?',
+      accroches: ['Gbaka à 8 h, entretien à 10 h : reste frais 😎', 'La fraîcheur des journées chargées', 'Sans alcool, sans sels d\'aluminium', 'Tes habits clairs te disent merci 👕', 'Le parfum discret des gens qui assurent'],
+      statuts: [
+        'Gbaka bondé, soleil, cours, rendez-vous… 😅 Aloe Ever-Shield t\'accompagne : déodorant à l\'aloe vera, sans alcool ni sels d\'aluminium, parfum discret, formulé pour ne pas tacher. 7 000 F. Écris-moi FRAIS.',
+        'Tu fais attention à tes habits ? Ton déodorant aussi 👕 Aloe Ever-Shield est formulé pour ne pas tacher les vêtements. Parfum frais et discret. 7 000 F. Écris-moi FRAIS.'
+      ],
+      vous: 'Bonjour 😊 Travail, cours, déplacements : je vous présente le déodorant Aloe Ever-Shield, sans alcool ni sels d\'aluminium, au parfum discret. 7 000 FCFA. Je vous en réserve un ?',
+      tu: 'Tes habits méritent mieux 👕 Le déodorant à l\'aloès est sans alcool ni sels d\'aluminium et formulé pour ne pas tacher. 7 000 FCFA. Je te le garde ?',
+      video: [
+        ['0 à 3 s', 'Tu finis de t\'habiller (haut clair) devant le miroir.', 'Texte à l\'écran : « Reste frais »', ''],
+        ['3 à 10 s', 'Tu montres le stick à la caméra.', '', 'Avant de sortir, j\'applique mon déodorant à l\'aloe vera : sans alcool, sans sels d\'aluminium, et fait pour ne pas tacher mes habits.'],
+        ['10 à 15 s', 'Tu prends ton sac et tu sors avec le sourire.', '', '7 000 francs. Écris-moi FRAIS sur WhatsApp !']
+      ],
+      precautions: 'C\'est un déodorant, pas un antitranspirant. Ne pas appliquer sur une peau irritée ou juste rasée. Vérifier l\'étiquette du stock reçu.',
+      interdit: 'Ne dis jamais qu\'il bloque la transpiration, tient 24 h garanties, ne laisse « aucune trace » ou ne cause « aucune irritation », ni que les autres déodorants sont dangereux.'
+    },
+    {
+      id: 'savon', code: '284', emoji: '🍊', nom: 'Savon visage et corps Aloe Avocado (142 g)', court: 'Savon Aloe Avocado', prix: 6500, motcode: 'DOUCEUR', affiche: 'Aloe vera et huile d\'avocat, parfum d\'agrumes.',
+      desc: 'Savon visage et corps à l\'aloe vera et à l\'huile d\'avocat, parfum frais d\'agrumes. Nettoie en douceur et laisse la peau douce.',
+      conseil: 'Mets en avant le plaisir de la douche et le « 2 en 1 » visage et corps.',
+      question: 'Votre savon actuel vous laisse-t-il la peau inconfortable après la douche ?',
+      accroches: ['Ton petit luxe du matin à 6 500 F 🍊', 'Un seul savon pour le visage et le corps', 'Aloe + avocat : la douceur sous la douche', 'Ta douche mérite mieux qu\'un savon ordinaire', 'Le parfum d\'agrumes qui réveille'],
+      statuts: [
+        '5 minutes de douche, un parfum frais d\'agrumes et une peau toute douce 🍊 Le savon visage et corps Aloe Avocado, à l\'aloe vera et à l\'huile d\'avocat. 6 500 F. Écris-moi DOUCEUR.',
+        'Un savon pour le visage, un autre pour le corps ? Un seul suffit 😉 Aloe Avocado nettoie en douceur, même les peaux sensibles selon le fabricant. 6 500 F. Écris-moi DOUCEUR.'
+      ],
+      vous: 'Bonjour 😊 Je vous présente le savon visage et corps à l\'aloe vera et à l\'avocat : il nettoie en douceur et sent bon les agrumes. 142 g, 6 500 FCFA. Voulez-vous que je vous en réserve un ?',
+      tu: 'Salut 😊 J\'ai le savon visage et corps à l\'aloès et à l\'avocat, doux et au parfum frais d\'agrumes. 6 500 FCFA. Je t\'en garde un ?',
+      video: [
+        ['0 à 3 s', 'Gros plan : le savon qui mousse dans tes mains mouillées.', 'Texte à l\'écran : « Ton petit luxe du matin »', ''],
+        ['3 à 10 s', 'Tu montres le savon à la caméra.', '', 'Mon savon, c\'est l\'aloe vera et l\'huile d\'avocat, pour le visage et le corps. Il sent bon les agrumes et laisse la peau toute douce.'],
+        ['10 à 15 s', 'Tu poses le savon et tu souris.', '', '6 500 francs. Écris-moi DOUCEUR sur WhatsApp !']
+      ],
+      precautions: 'Éviter le contact avec les yeux.',
+      interdit: 'Ne dis jamais qu\'il traite l\'acné, les boutons, les taches ou l\'eczéma, ni qu\'il éclaircit la peau.'
+    }
+  ];
+  var ROUTINE = {
+    id: 'routine', emoji: '🎄', court: 'Ma routine fraîcheur', motcode: 'ROUTINE', prix: 24000,
+    desc: 'Les 4 gestes de la journée : savon visage et corps, gel dentaire, déodorant et baume à lèvres à l\'aloe vera.',
+    accroches: ['Offre la fraîcheur pour Noël 🎄', '4 gestes, 1 routine fraîcheur', 'Le cadeau utile qu\'on utilise vraiment'],
+    statuts: ['Pour les fêtes, offre une routine fraîcheur complète 🎄 Savon visage et corps, gel dentaire, déodorant et baume à lèvres à l\'aloe vera. Les 4 pour 24 000 F. Écris-moi ROUTINE.'],
+    vous: 'Bonjour 😊 Pour les fêtes, je vous propose une routine fraîcheur complète : savon visage et corps, gel dentaire, déodorant et baume à lèvres à l\'aloe vera. Les 4 produits pour 24 000 FCFA. Voulez-vous que je vous la prépare ?',
+    tu: 'Pour les fêtes, j\'ai la routine fraîcheur complète 🎄 Savon, gel dentaire, déodorant et baume à lèvres à l\'aloès. Les 4 pour 24 000 FCFA. Je te la prépare ?'
+  };
+  function ess(id) { return ESSENTIELS.filter(function (e) { return e.id === id; })[0]; }
+  function essParNom(nom) { return ESSENTIELS.filter(function (e) { return e.nom === nom; })[0]; }
+  // Mots à ne pas utiliser : allégations de santé, garanties, promesses de revenus
+  var MOTS_INTERDITS = [
+    [/gu[ée]ri(t|r|son|ssent)?\b/i, 'guérir'], [/\bsoign/i, 'soigner'], [/\btraite(ment)?\b/i, 'traiter'], [/miracle/i, 'miracle'],
+    [/garanti/i, 'garanti'], [/100\s?%/i, '100 %'], [/acn[ée]/i, 'acné'], [/ecz[ée]ma/i, 'eczéma'], [/carie/i, 'caries'], [/gencive/i, 'gencives'],
+    [/herp[èe]s/i, 'herpès'], [/cicatris/i, 'cicatriser'], [/\b24\s?h/i, '24 h'], [/anti-?transpirant/i, 'antitranspirant'], [/[ée]clairci/i, 'éclaircir'],
+    [/blanchi/i, 'blanchir'], [/m[ée]dicament/i, 'médicament'], [/maigri/i, 'maigrir'], [/devenir riche|millionnaire|revenus? garanti/i, 'promesse de revenus'],
+    [/aucune (trace|irritation)/i, 'aucune trace / irritation']
+  ];
+  function verifConformite(txt) {
+    var trouves = [];
+    MOTS_INTERDITS.forEach(function (m) { if (m[0].test(txt || '') && trouves.indexOf(m[1]) < 0) trouves.push(m[1]); });
+    return trouves;
+  }
+  function avertissement(txt) {
+    var t = verifConformite(txt);
+    return t.length ? '⚠️ À éviter : « ' + t.join(' », « ') + ' ». Pas d\'allégation de santé, de garantie ni de promesse de revenus.' : '';
+  }
+  // Migration : met à jour les produits ajoutés avec la v1.1 (mêmes noms) vers les textes validés
+  (function migrer() {
+    var change = false;
+    (S.produits || []).forEach(function (p) { var e = essParNom(p.nom); if (e && (p.ess !== e.id || p.desc !== e.desc || p.prix !== e.prix)) { p.ess = e.id; p.desc = e.desc; p.prix = e.prix; change = true; } });
+    if (change) save();
+  })();
+
   // ---------- vues ----------
   var MODULES = [
+    ['essentiels', '🌿', 'Mes 4 essentiels', 'Accroches, statuts, vidéos'],
     ['activite', '💼', 'Mon activité', 'Nom, slogan, description, offre'],
     ['whatsapp', '💬', 'Mon WhatsApp Business', 'Lien, QR code, messages prêts'],
     ['facebook', '📘', 'Ma page Facebook', 'Guide et textes de la page'],
@@ -1702,7 +1838,7 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
     if (!A.nom && S.produits[0]) chargerProduitAffiche(S.produits[0].id);
     return header('Studio d\'affiches', true) + '<main>' +
       bloc('1. Mon produit', (S.produits.length ? '<label class="f"><span>Choisir un produit de ma boutique</span><select id="af-prod"><option value="">— Nouveau —</option>' + S.produits.map(function (p) { return '<option value="' + p.id + '"' + (p.id === A.prodId ? ' selected' : '') + '>' + esc(p.nom) + '</option>'; }).join('') + '</select></label>' : '') +
-        champ('af-nom', 'Nom du produit ou service', A.nom, 'Ex. Savon au karité') + champ('af-prix', 'Prix en FCFA', A.prix, 'Ex. 5000', 'number') + zone('af-desc', 'Courte description', A.desc, 2) + champ('af-promo', 'Promotion (facultatif)', A.promo, 'Ex. -10 % cette semaine') + champ('af-titre', 'Titre accrocheur', A.titre, 'Ex. Ta peau mérite le meilleur') +
+        champ('af-nom', 'Nom du produit ou service', A.nom, 'Ex. Savon au karité') + champ('af-prix', 'Prix en FCFA', A.prix, 'Ex. 5000', 'number') + zone('af-desc', 'Courte description', A.desc, 2) + champ('af-promo', 'Promotion (facultatif)', A.promo, 'Ex. -10 % cette semaine') + champ('af-titre', 'Titre accrocheur', A.titre, 'Ex. Ta peau mérite le meilleur') + chipsAccroches() + '<p class="warn" id="af-warn">' + esc(avertissement(A.titre + ' ' + A.desc + ' ' + A.promo)) + '</p>' +
         '<label class="f"><span>Photo du produit</span><input type="file" accept="image/*" id="af-photo"></label>') +
       bloc('2. Style', '<div class="seg" id="af-fmt">' + [['1080x1080', 'Carré'], ['1080x1350', 'Portrait'], ['1080x1920', 'Statut']].map(function (x) { return '<button data-fmt="' + x[0] + '" class="' + (A.format === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>' +
         '<div class="seg" id="af-mod">' + ['Élégant', 'Promo', 'Épuré'].map(function (x, i) { return '<button data-mod="' + i + '" class="' + (A.modele === i ? 'on' : '') + '">' + x + '</button>'; }).join('') + '</div>' +
@@ -1710,13 +1846,19 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
       '<section class="card"><h3>3. Aperçu</h3><canvas id="af-canvas" class="preview"></canvas><button class="btn" id="af-dl">⬇️ Télécharger l\'affiche (PNG)</button></section>' +
       bloc('4. Texte à publier avec l\'affiche', '<p class="small">Une image n\'est pas cliquable : publie ce texte avec ton affiche pour que le lien WhatsApp fonctionne.</p>' + txtCopiable('af-texte', texteAffiche(), 5)) + '</main>';
   }
+  function chipsAccroches() {
+    var p = S.produits.filter(function (x) { return x.id === A.prodId; })[0], e = p && p.ess && ess(p.ess);
+    if (!e) return '';
+    return '<p class="small">✨ Accroches prêtes pour ' + esc(e.court) + ' :</p><div class="chips">' + e.accroches.map(function (a) { return '<button class="chip" data-acc="' + esc(a) + '">' + esc(a) + '</button>'; }).join('') + '</div>';
+  }
+  function majWarn(id, txt) { var w = $('#' + id); if (w) w.textContent = avertissement(txt); }
   function texteAffiche() {
     var r = numOk(), msg = 'Bonjour ' + nomActivite() + ', je suis intéressé(e) par ' + (A.nom || 'votre produit') + (A.prix ? ' à ' + fcfa(A.prix) : '') + '.';
     return (A.titre ? A.titre + '\n\n' : '') + (A.nom || 'Mon produit') + (A.prix ? ' — ' + fcfa(A.prix) : '') + (A.promo ? '\n🎁 ' + A.promo : '') + (A.desc ? '\n' + A.desc : '') + '\n\n📲 Commande sur WhatsApp : ' + (r.ok ? lienWa(r.intl, msg) : '[ajoute ton numéro dans Démarrage]') + '\n— ' + nomActivite();
   }
   function chargerProduitAffiche(id) {
     var p = S.produits.filter(function (x) { return x.id === id; })[0];
-    if (!p) return; A.prodId = p.id; A.nom = p.nom; A.prix = p.prix; A.desc = p.desc || ''; A.photo = p.photo || '';
+    if (!p) return; A.prodId = p.id; A.nom = p.nom; A.prix = p.prix; A.desc = (p.ess && ess(p.ess) ? ess(p.ess).affiche : p.desc) || ''; A.photo = p.photo || '';
   }
   function wrap(x, text, maxW) {
     var words = String(text).split(/\s+/), lines = [], cur = '';
@@ -1763,7 +1905,7 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
         x.textAlign = 'center'; x.textBaseline = 'top';
         if (A.titre) { x.fillStyle = txtCol; fitFont(x, A.titre, '800', 58, W - 120); var tl = wrap(x, A.titre, W - 120).slice(0, 2); tl.forEach(function (l) { x.fillText(l, W / 2, y); y += 68; }); y += 6; }
         x.fillStyle = accent; fitFont(x, A.nom || 'Mon produit', '700', 50, W - 120); x.fillText(A.nom || 'Mon produit', W / 2, y); y += 66;
-        if (A.desc && A.format !== '1080x1080') { x.fillStyle = clair ? '#3D4A42' : 'rgba(255,255,255,0.85)'; x.font = '400 34px ' + FONT; wrap(x, A.desc, W - 160).slice(0, 2).forEach(function (l) { x.fillText(l, W / 2, y); y += 44; }); y += 10; }
+        if (A.desc && A.format !== '1080x1080') { x.fillStyle = clair ? '#3D4A42' : 'rgba(255,255,255,0.85)'; x.font = '400 34px ' + FONT; (function (L) { if (L.length > 2) { L = L.slice(0, 2); L[1] = L[1].replace(/\s*\S*$/, '') + '…'; } return L; })(wrap(x, A.desc, W - 160)).forEach(function (l) { x.fillText(l, W / 2, y); y += 44; }); y += 10; }
         // bas : prix + QR
         var qrS = A.format === '1080x1080' ? 200 : 240, by = H - qrS - 70;
         if (A.prix) {
@@ -1788,19 +1930,84 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
       bloc('Que veux-tu écrire ?', '<label class="f"><span>Type de texte</span><select id="tx-type">' + Object.keys(MODELES).map(function (k) { return '<option value="' + k + '"' + (k === T.type ? ' selected' : '') + '>' + MODELES[k].label + '</option>'; }).join('') + '</select></label>' +
         '<div class="seg" id="tx-ton">' + [['professionnelle', 'Pro'], ['amicale', 'Amical'], ['persuasive', 'Persuasif']].map(function (x) { return '<button data-ton="' + x[0] + '" class="' + (T.ton === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>' +
         champ('tx-prod', 'Produit (facultatif)', T.prod, S.profil.produit || 'Ex. Savon au karité') + champ('tx-prix', 'Prix en FCFA (facultatif)', T.prix, '', 'number') + champ('tx-client', 'Prénom du client (relance, fidélisation)', T.client, 'Ex. Fatou')) +
-      '<section class="card"><h3>Ton texte</h3><p class="small">Modifie-le librement avant de le copier.</p>' + txtCopiable('tx-out', genTexte(T.type, T.ton, T.i, { prod: T.prod, prix: T.prix, client: T.client }), 8) + '<button class="btn ghost" id="tx-autre">🔄 Une autre proposition</button></section>' +
+      '<section class="card"><h3>Ton texte</h3><p class="small">Modifie-le librement avant de le copier.</p>' + txtCopiable('tx-out', genTexte(T.type, T.ton, T.i, { prod: T.prod, prix: T.prix, client: T.client }), 8) + '<p class="warn" id="tx-warn"></p>' + '<button class="btn ghost" id="tx-autre">🔄 Une autre proposition</button></section>' +
       '<p class="small pad">Ces modèles fonctionnent sans connexion à une IA payante. Évite toujours les fausses promesses de revenus, les fausses promotions et les allégations de santé.</p></main>';
   }
+
+  // ---- Mes 4 essentiels ----
+  var E = { sel: 'lips', ton: 'vous', acc: Math.floor(Date.now() / 86400000) };
+  function essCourant() { return E.sel === 'routine' ? ROUTINE : ess(E.sel); }
+  function vEssentiels() {
+    var p = essCourant(), routine = p === ROUTINE, acc = pick(p.accroches, E.acc);
+    var choix = ESSENTIELS.concat([ROUTINE]).map(function (x) { return '<button class="chip' + (x.id === E.sel ? ' on' : '') + '" data-esel="' + x.id + '">' + x.emoji + ' ' + esc(x.court) + '</button>'; }).join('');
+    var video = routine ? '' : bloc('🎬 Ma vidéo de 15 secondes',
+      '<ol class="plans">' + p.video.map(function (v) { return '<li><b>' + esc(v[0]) + '</b> · ' + esc(v[1]) + (v[2] ? '<br><span class="small">' + esc(v[2]) + '</span>' : '') + (v[3] ? '<br>🗣️ « ' + esc(v[3]) + ' »' : '') + '</li>'; }).join('') + '</ol>' +
+      '<button class="btn" id="pr-go">▶️ Lancer le prompteur</button>' +
+      '<p class="tip">💡 Téléphone à la verticale, face à une fenêtre pour la lumière. Répète 2 fois avec le prompteur, puis filme avec la caméra de ton téléphone (ou un ami filme pendant que tu lis). Ajoute le texte à l\'écran avec l\'éditeur du statut WhatsApp ou CapCut. Une vraie vidéo de toi vend mieux qu\'une affiche.</p>');
+    return header('Mes 4 essentiels', true) + '<main>' +
+      '<div class="chips">' + choix + '</div>' +
+      '<section class="card"><h3>' + p.emoji + ' ' + esc(p.court) + '</h3><div class="price">' + fcfa(p.prix) + '</div><p class="small">Prix public · ' + GRILLE + (p.code ? ' · réf. ' + p.code : ' · les 4 produits') + '</p><p>' + esc(p.desc) + '</p>' + (p.conseil ? '<p class="tip">💡 ' + esc(p.conseil) + '</p>' : '<p class="tip">💡 Présente d\'abord chaque produit, puis propose l\'ensemble selon le besoin. Pas de remise annoncée. N\'annonce la livraison ou l\'emballage cadeau que si tu les fais vraiment.</p>') + '</section>' +
+      '<section class="card acc"><h3>✨ Accroche du jour</h3><div class="big-acc" id="e-acc">' + esc(acc) + '</div><div class="row"><button class="btn sec" id="e-acc-autre">🔄 Une autre</button><button class="btn sec" data-copytxt="e-acc">📋 Copier</button></div>' + (routine ? '' : '<button class="btn" id="e-aff">🎨 Faire l\'affiche avec cette accroche</button>') + '</section>' +
+      bloc('📲 Mes statuts WhatsApp', p.statuts.map(function (s, i) { return txtCopiable('e-st' + i, s, 4); }).join('<hr class="sep">')) +
+      bloc('💬 Message au client', '<div class="seg" id="e-ton"><button data-eton="vous" class="' + (E.ton === 'vous' ? 'on' : '') + '">Vous (client)</button><button data-eton="tu" class="' + (E.ton === 'tu' ? 'on' : '') + '">Tu (proche)</button></div>' + txtCopiable('e-msg', E.ton === 'vous' ? p.vous : p.tu, 4) +
+        '<p class="tip">🔑 Mot-code : quand quelqu\'un t\'écrit « <b>' + p.motcode + '</b> », réponds avec ce message.' + (p.question ? '<br>❓ Pour commencer une conversation : « ' + esc(p.question) + ' »' : '') + '</p>') +
+      video +
+      (routine ? '' : '<section class="card alertc"><h3>🛡️ Règles à respecter</h3><p class="small">' + esc(p.precautions) + '</p><p class="small"><b>' + esc(p.interdit) + '</b></p></section>') +
+      '<button class="btn sec" data-essadd="' + p.id + '">🛍️ ' + (routine ? 'Ajouter les 4 essentiels à ma boutique' : 'Ajouter à ma boutique') + '</button>' +
+      '<p class="small pad">Prix publics de la ' + GRILLE + '. Vends toujours au prix public, sans promesse de santé ni de revenus.</p></main>';
+  }
+  function ajouterEssentiels(ids) {
+    var n0 = 0;
+    ids.forEach(function (id) {
+      var e = ess(id), p = S.produits.filter(function (x) { return x.ess === id || x.nom === e.nom; })[0];
+      if (p) { p.ess = id; p.nom = e.nom; p.prix = e.prix; p.desc = e.desc; }
+      else { S.produits.push({ id: uid(), ess: id, nom: e.nom, prix: e.prix, desc: e.desc, photo: '', cache: false }); n0++; }
+    });
+    save(); return n0;
+  }
+  // Prompteur : répétition des phrases de la vidéo, plan par plan
+  var PR = null;
+  function prompteur(e) {
+    var plans = e.video.map(function (v) { var m = v[0].match(/(\d+)\D+(\d+)/); return { d: m ? (+m[2] - +m[1]) : 5, action: v[1], ecran: v[2], dire: v[3] }; });
+    var ov = document.createElement('div'); ov.id = 'pr'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Prompteur');
+    ov.innerHTML = '<div class="pr-top"><span id="pr-t">Prêt ?</span><button id="pr-x" aria-label="Fermer">✕</button></div><div class="pr-act" id="pr-a"></div><div class="pr-txt" id="pr-s">Touche « Démarrer »</div><div class="pr-bar"><i id="pr-b"></i></div><div class="pr-ctl"><button id="pr-start">▶️ Démarrer</button><button id="pr-re">⟲ Recommencer</button></div>';
+    document.body.appendChild(ov);
+    PR = { plans: plans, i: -1, t: 0, timer: null, total: plans.reduce(function (s, p) { return s + p.d; }, 0) };
+  }
+  function prAfficher() {
+    var p = PR.plans[PR.i]; if (!p) return;
+    $('#pr-a').textContent = 'Plan ' + (PR.i + 1) + ' · ' + p.action + (p.ecran ? ' — ' + p.ecran : '');
+    $('#pr-s').textContent = p.dire ? p.dire : '(pas de parole : montre le produit)';
+  }
+  function prStart() {
+    if (!PR) return; clearInterval(PR.timer);
+    var dec = 3; $('#pr-a').textContent = ''; $('#pr-s').textContent = dec; $('#pr-t').textContent = 'Prépare-toi…';
+    PR.timer = setInterval(function () {
+      dec--; if (dec > 0) { $('#pr-s').textContent = dec; return; }
+      clearInterval(PR.timer); PR.i = 0; PR.t = 0; prAfficher();
+      var debut = Date.now(), cumul = 0;
+      PR.timer = setInterval(function () {
+        var s = (Date.now() - debut) / 1000; PR.t = s;
+        $('#pr-t').textContent = Math.min(PR.total, Math.floor(s)) + ' / ' + PR.total + ' s';
+        $('#pr-b').style.width = Math.min(100, s * 100 / PR.total) + '%';
+        cumul = 0; for (var k = 0; k < PR.plans.length; k++) { cumul += PR.plans[k].d; if (s < cumul) break; }
+        if (k >= PR.plans.length) { clearInterval(PR.timer); $('#pr-a').textContent = ''; $('#pr-s').textContent = '✅ Bravo ! Recommence ou filme maintenant.'; return; }
+        if (k !== PR.i) { PR.i = k; prAfficher(); }
+      }, 100);
+    }, 1000);
+  }
+  function prFermer() { if (PR) clearInterval(PR.timer); PR = null; var o = $('#pr'); if (o) o.remove(); }
 
   // ---- Boutique ----
   var editId = null;
   function vBoutique() {
     var e = S.produits.filter(function (p) { return p.id === editId; })[0] || { nom: '', prix: '', desc: '', photo: '' };
     return header('Ma mini-boutique', true) + '<main>' +
-      bloc(editId ? 'Modifier le produit' : 'Ajouter un produit', champ('p-nom', 'Nom', e.nom, 'Ex. Savon au karité') + champ('p-prix', 'Prix en FCFA', e.prix, 'Ex. 5000', 'number') + zone('p-desc', 'Description courte', e.desc, 2) + '<label class="f"><span>Photo (pour tes affiches)</span><input type="file" accept="image/*" id="p-photo"></label>' + (e.photo ? '<img class="thumb" src="' + e.photo + '" alt="">' : '') + '<div class="row"><button class="btn" id="p-save">' + (editId ? 'Enregistrer' : 'Ajouter') + '</button>' + (editId ? '<button class="btn ghost" id="p-cancel">Annuler</button>' : '') + '</div>') +
+      bloc(editId ? 'Modifier le produit' : 'Ajouter un produit', champ('p-nom', 'Nom', e.nom, 'Ex. Savon au karité') + (e.ess ? '<label class="f"><span>Prix public (fixé · ' + GRILLE + ')</span><input id="p-prix" type="number" value="' + esc(e.prix) + '" readonly></label>' : champ('p-prix', 'Prix en FCFA', e.prix, 'Ex. 5000', 'number')) + zone('p-desc', 'Description courte', e.desc, 2) + '<p class="warn" id="p-warn">' + esc(avertissement(e.nom + ' ' + e.desc)) + '</p>' + '<label class="f"><span>Photo (pour tes affiches)</span><input type="file" accept="image/*" id="p-photo"></label>' + (e.photo ? '<img class="thumb" src="' + e.photo + '" alt="">' : '') + '<div class="row"><button class="btn" id="p-save">' + (editId ? 'Enregistrer' : 'Ajouter') + '</button>' + (editId ? '<button class="btn ghost" id="p-cancel">Annuler</button>' : '') + '</div>') +
       bloc('Mes produits (' + S.produits.length + ')', S.produits.length ? '<ul class="list">' + S.produits.map(function (p) {
         return '<li class="' + (p.cache ? 'muted' : '') + '">' + (p.photo ? '<img src="' + p.photo + '" alt="">' : '<span class="ph">🛍️</span>') + '<div><b>' + esc(p.nom) + '</b><small>' + fcfa(p.prix) + (p.cache ? ' · masqué' : '') + '</small></div><div class="acts"><button data-pedit="' + p.id + '" aria-label="Modifier">✏️</button><button data-phide="' + p.id + '" aria-label="Masquer ou afficher">' + (p.cache ? '👁️' : '🙈') + '</button><button data-pdel="' + p.id + '" aria-label="Supprimer">🗑️</button></div></li>';
       }).join('') + '</ul>' : '<p class="small">Aucun produit pour l\'instant.</p>') +
+      bloc('Les 4 essentiels (partenaires)', '<p class="small">Ajoute en un geste les 4 produits du quotidien (savon, gel dentaire, baume à lèvres, déodorant) au prix public de la ' + GRILLE + '. Prends ensuite tes propres photos pour tes affiches. Accroches, statuts et vidéos : <a href="#/essentiels">Mes 4 essentiels</a>.</p><button class="btn ghost" id="cat-add">➕ Ajouter les 4 essentiels</button>') +
       bloc('Le lien de ma boutique', '<p class="small">Partage ce lien : tes clients voient tes produits et commandent sur WhatsApp, sans créer de compte. Les photos restent sur ton téléphone ; la boutique affiche le nom, le prix et la description.</p><button class="btn" id="b-gen">Générer le lien de ma boutique</button><div id="b-res"></div>') +
       '</main>';
   }
@@ -1813,7 +2020,7 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
     return header('Mes clients', true) + '<main>' +
       '<div class="stats"><div><b>' + S.clients.filter(function (c) { return c.statut === 'Nouveau prospect' || c.statut === 'Intéressé' || c.statut === 'À relancer'; }).length + '</b><span>prospects</span></div><div><b>' + cmd + '</b><span>commandes</span></div><div><b>' + fcfa(tot).replace(' FCFA', '') + '</b><span>FCFA vendus</span></div></div>' +
       (rel.length ? '<section class="card alertc"><h3>🔔 ' + rel.length + ' relance(s) à faire</h3><ul class="plain">' + rel.map(function (c) { return '<li>' + esc(c.nom) + ' — ' + esc(c.produit || '') + '</li>'; }).join('') + '</ul></section>' : '') +
-      bloc('Ajouter un contact', champ('c-nom', 'Nom', '', 'Ex. Fatou') + champ('c-tel', 'Téléphone (facultatif)', '', '', 'tel') + champ('c-prod', 'Produit', '', '') + champ('c-mt', 'Montant en FCFA', '', '', 'number') + '<label class="f"><span>Statut</span><select id="c-st">' + st.map(function (s) { return '<option>' + s + '</option>'; }).join('') + '</select></label>' + champ('c-rel', 'Date de relance', '', '', 'date') + '<button class="btn" id="c-add">Ajouter</button>') +
+      bloc('Ajouter un contact', champ('c-nom', 'Nom', '', 'Ex. Fatou') + champ('c-tel', 'Téléphone (facultatif)', '', '', 'tel') + '<label class="f"><span>Produit</span><input id="c-prod" list="c-prods" placeholder="Ex. Aloe Lips"></label><datalist id="c-prods">' + ESSENTIELS.map(function (e) { return '<option value="' + esc(e.nom) + '">'; }).join('') + '<option value="Ma routine fraîcheur (les 4)"></datalist>' + champ('c-mt', 'Montant en FCFA', '', '', 'number') + '<label class="f"><span>Statut</span><select id="c-st">' + st.map(function (s) { return '<option>' + s + '</option>'; }).join('') + '</select></label>' + champ('c-rel', 'Date de relance', '', '', 'date') + '<button class="btn" id="c-add">Ajouter</button>') +
       bloc('Mes contacts (' + S.clients.length + ')', S.clients.length ? '<ul class="list">' + S.clients.map(function (c) {
         return '<li><div><b>' + esc(c.nom) + '</b><small>' + esc(c.produit || '') + (c.montant ? ' · ' + fcfa(c.montant) : '') + (c.relance ? ' · relance ' + esc(c.relance) : '') + '</small><select data-cst="' + c.id + '">' + st.map(function (s) { return '<option' + (s === c.statut ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></div><div class="acts">' + (c.tel ? '<a href="' + esc(lienWa(numeroInternational(S.profil.pays, c.tel).intl || c.tel.replace(/\D/g, ''), genTexte('relance', 'amicale', 0, { client: c.nom, prod: c.produit }))) + '" target="_blank" rel="noopener" aria-label="Relancer sur WhatsApp">💬</a>' : '') + '<button data-cdel="' + c.id + '" aria-label="Supprimer">🗑️</button></div></li>';
       }).join('') + '</ul>' : '<p class="small">Note ici chaque personne intéressée.</p>') + '</main>';
@@ -1833,7 +2040,7 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
       bloc('Sauvegarde', '<p class="small">Tes données sont sur ce téléphone. Fais une sauvegarde pour les garder en cas de changement de téléphone.</p><button class="btn sec" id="s-exp">⬇️ Télécharger ma sauvegarde</button><label class="f"><span>Restaurer une sauvegarde</span><input type="file" accept="application/json,.json" id="s-imp"></label>') +
       bloc('Confidentialité et conditions', '<p class="small">AXENDIA IA START enregistre tes informations uniquement sur ton téléphone. Aucune donnée n\'est envoyée à AXENDIA IA. Le lien de ta boutique contient seulement le nom de ton activité, ta ville, ton numéro WhatsApp et tes produits visibles. Tu restes responsable de tes publications : pas de fausses promesses, pas d\'allégations de santé, pas de messages en masse non sollicités.</p>') +
       bloc('Effacer mes données', '<button class="btn danger" id="s-del">🗑️ Tout effacer sur ce téléphone</button>') +
-      '<p class="small pad">AXENDIA IA START · version 1 · Élever les valeurs, bâtir l\'avenir.</p></main>';
+      '<p class="small pad">AXENDIA IA START · version 1.2 · Élever les valeurs, bâtir l\'avenir.</p></main>';
   }
 
   // ---- Boutique publique ----
@@ -1849,7 +2056,7 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
   }
 
   // ---------- routeur ----------
-  var VUES = { accueil: vAccueil, demarrage: vDemarrage, activite: vActivite, whatsapp: vWhatsapp, facebook: vFacebook, affiches: vAffiches, textes: vTextes, boutique: vBoutique, clients: vClients, defi: vDefi, parametres: vParametres };
+  var VUES = { accueil: vAccueil, demarrage: vDemarrage, activite: vActivite, whatsapp: vWhatsapp, facebook: vFacebook, affiches: vAffiches, essentiels: vEssentiels, textes: vTextes, boutique: vBoutique, clients: vClients, defi: vDefi, parametres: vParametres };
   function route() {
     var h = location.hash || '';
     var app = $('#app');
@@ -1859,7 +2066,7 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
       decoderBoutique(m[1]).then(function (d) { app.innerHTML = vBoutiquePublique(d); document.title = d.n + ' — Boutique'; }, function () { app.innerHTML = '<main class="shop"><section class="card"><p>Ce lien de boutique est incomplet ou abîmé. Demande au vendeur de te le renvoyer.</p></section></main>'; });
       return;
     }
-    document.body.className = '';
+    document.body.className = ''; prFermer();
     var v = h.replace(/^#\/?/, '') || 'accueil';
     if (!S.consent) v = 'consent';
     else if (!S.profil.prenom && v !== 'demarrage') v = 'demarrage';
@@ -1924,11 +2131,32 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
     if (t.id === 'tx-autre') { T.i++; syncTx(); $('#tx-out').value = genTexte(T.type, T.ton, T.i, { prod: T.prod, prix: T.prix, client: T.client }); return; }
     if (t.id === 'p-save') {
       var nom = $('#p-nom').value.trim(), prix = $('#p-prix').value; if (!nom) return toast('Donne un nom au produit');
+      var av = verifConformite(nom + ' ' + $('#p-desc').value); if (av.length && !confirm('Attention : ta description contient « ' + av.join(' », « ') + ' ». Ce sont des promesses interdites (santé, garantie, revenus). Enregistrer quand même ?')) return;
+      var pe0 = editId && S.produits.filter(function (x) { return x.id === editId; })[0]; if (pe0 && pe0.ess) prix = ess(pe0.ess).prix;
       if (prix === '' || Number(prix) < 0) return toast('Indique un prix en FCFA');
       if (editId) { var pe = S.produits.filter(function (x) { return x.id === editId; })[0]; pe.nom = nom; pe.prix = Number(prix); pe.desc = $('#p-desc').value.trim(); if (pendingPhoto) pe.photo = pendingPhoto; }
       else S.produits.push({ id: uid(), nom: nom, prix: Number(prix), desc: $('#p-desc').value.trim(), photo: pendingPhoto || '', cache: false });
       pendingPhoto = ''; editId = null; save(); toast('Produit enregistré ✔'); route(); return;
     }
+    if (t.id === 'cat-add') {
+      var n0 = ajouterEssentiels(ESSENTIELS.map(function (x) { return x.id; }));
+      toast(n0 ? n0 + ' produit(s) ajouté(s) ✔' : 'Déjà dans ta boutique (mis à jour)'); route(); return;
+    }
+    if (d.esel) { E.sel = d.esel; route(); return; }
+    if (d.eton) { E.ton = d.eton; route(); return; }
+    if (t.id === 'e-acc-autre') { E.acc++; $('#e-acc').textContent = pick(essCourant().accroches, E.acc); return; }
+    if (d.copytxt) { copier($('#' + d.copytxt).textContent); return; }
+    if (t.id === 'e-aff') {
+      var ee = essCourant(); ajouterEssentiels([ee.id]);
+      var pp = S.produits.filter(function (x) { return x.ess === ee.id; })[0];
+      chargerProduitAffiche(pp.id); A.titre = pick(ee.accroches, E.acc); location.hash = '#/affiches'; return;
+    }
+    if (d.essadd) { var ids = d.essadd === 'routine' ? ESSENTIELS.map(function (x) { return x.id; }) : [d.essadd]; var na = ajouterEssentiels(ids); toast(na ? 'Ajouté à ta boutique ✔' : 'Déjà dans ta boutique ✔'); return; }
+    if (t.id === 'pr-go') { prompteur(essCourant()); return; }
+    if (t.id === 'pr-start') { prStart(); return; }
+    if (t.id === 'pr-re') { prStart(); return; }
+    if (t.id === 'pr-x') { prFermer(); return; }
+    if (d.acc) { A.titre = d.acc; var ft = $('#af-titre'); if (ft) ft.value = d.acc; majAffiche(); majWarn('af-warn', A.titre + ' ' + A.desc); return; }
     if (t.id === 'p-cancel') { editId = null; pendingPhoto = ''; route(); return; }
     if (d.pedit) { editId = d.pedit; route(); return; }
     if (d.phide) { S.produits.forEach(function (p) { if (p.id === d.phide) p.cache = !p.cache; }); save(); route(); return; }
@@ -1946,8 +2174,11 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
     if (t.id === 'b-qrdl') { var cb = $('#b-qr canvas'); if (cb) telecharger(cb, 'qr-boutique.png'); return; }
     if (t.id === 'c-add') {
       var n = $('#c-nom').value.trim(); if (!n) return toast('Indique un nom');
-      S.clients.unshift({ id: uid(), nom: n, tel: $('#c-tel').value.trim(), produit: $('#c-prod').value.trim(), montant: Number($('#c-mt').value) || 0, statut: $('#c-st').value, relance: $('#c-rel').value });
-      save(); toast('Contact ajouté ✔'); route(); return;
+      var cp = $('#c-prod').value.trim(), cr = $('#c-rel').value, cs = $('#c-st').value, auto = false, ce = essParNom(cp) || (/routine fra/i.test(cp) ? ROUTINE : null);
+      if (!cr && ce && (cs === 'Commande confirmée' || cs === 'Livré')) { var dd = new Date(Date.now() + 30 * 86400000); cr = dd.toISOString().slice(0, 10); auto = true; }
+      var cm = Number($('#c-mt').value) || (ce ? ce.prix : 0);
+      S.clients.unshift({ id: uid(), nom: n, tel: $('#c-tel').value.trim(), produit: cp, montant: cm, statut: cs, relance: cr });
+      save(); toast(auto ? 'Contact ajouté ✔ Rappel de rachat dans 30 jours' : 'Contact ajouté ✔'); route(); return;
     }
     if (d.cdel) { if (confirm('Supprimer ce contact ?')) { S.clients = S.clients.filter(function (c) { return c.id !== d.cdel; }); save(); route(); } return; }
     if (t.id === 's-exp') {
@@ -1972,7 +2203,9 @@ var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){va
   });
   document.addEventListener('input', function (e) {
     var t = e.target;
-    if (/^af-(nom|prix|desc|promo|titre)$/.test(t.id)) { A[t.id.slice(3)] = t.value; majAffiche(); }
+    if (/^af-(nom|prix|desc|promo|titre)$/.test(t.id)) { A[t.id.slice(3)] = t.value; majAffiche(); majWarn('af-warn', A.titre + ' ' + A.desc + ' ' + A.promo); }
+    if (t.id === 'p-desc' || t.id === 'p-nom') majWarn('p-warn', $('#p-nom').value + ' ' + $('#p-desc').value);
+    if (t.id === 'tx-out') majWarn('tx-warn', t.value);
     if (t.id === 'd-tel' || t.id === 'd-pays') {
       var r = numeroInternational($('#d-pays').value, $('#d-tel').value);
       $('#d-telmsg').textContent = !$('#d-tel').value ? '' : (r.ok ? '✅ Numéro valide : +' + r.intl : '⏳ ' + r.local.length + ' / ' + r.attendu + ' chiffres');

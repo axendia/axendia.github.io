@@ -30,9 +30,19 @@ docs/.nojekyll
 
 Attention : toutes les pages GitHub d'un même compte partagent la même origine (`https://<compte>.github.io`), donc le même localStorage. Si VAINQUEUR IA est aussi publiée sur Pages avec ce compte, vérifier que les clés localStorage des deux applications ne se chevauchent pas.
 
+## Versions
+
+| Version | Date | Contenu | Source |
+|---|---|---|---|
+| 1.0 | 7/12/2026 | Application de départ + installation et hors ligne | `src/AXENDIA_IA_START_v1.html` |
+| 1.1 | 7/12/2026 | Invitation à installer + bouton permanent en bas de page (dans `tools/inject-pwa.mjs`) | — |
+| 1.2 | 8/12/2026 | Module « Mes 4 essentiels » (prix grille du 17/11/2026, accroches, statuts, messages, vidéo 15 s + prompteur), vérificateur d'allégations interdites, rappel de rachat à 30 jours | `src/AXENDIA_IA_START_v1.2.html` |
+
+Tests : `node tools/test-pwa.mjs <url>` (installation, hors ligne) et `node tools/test-v12.mjs <url>` (fonctions v1.2).
+
 ## Étapes
 
-1. `node tools/inject-pwa.mjs <chemin du fichier v1>` → crée `index.html` (ajoute seulement des balises dans `<head>` et l'enregistrement du service worker avant `</body>` ; la logique de l'app n'est pas touchée).
+1. `node tools/inject-pwa.mjs src/AXENDIA_IA_START_v1.2.html` → crée `index.html` (ajoute seulement des balises dans `<head>` et l'enregistrement du service worker avant `</body>` ; la logique de l'app n'est pas touchée).
 2. Test local : `node tools/serve.mjs 8765` puis, dans un autre terminal, `node tools/test-pwa.mjs`.
 3. Préproduction (gratuit, après accord) — au choix :
    - **Netlify** : glisser le dossier sur app.netlify.com/drop → lien `https://<nom>.netlify.app`.

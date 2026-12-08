@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B3A26">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AXENDIA START">
+<title>AXENDIA IA START — Mon premier business digital</title>
+<style>
+:root{--g:#0B3A26;--g2:#14523A;--o:#D9A82B;--o2:#E8C65A;--bg:#F6F4EC;--tx:#15301F;--mu:#5A6B60;--line:#E2DDCD}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:640px;margin:0 auto;padding:12px 14px 90px}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;background:var(--g);color:#fff;padding:12px 16px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.top .t1{font-weight:700;font-size:18px}.top .t2{font-size:12px;color:var(--o2);letter-spacing:1px}
+.logo{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--o);color:var(--g);font-weight:800}
+.back{color:#fff;text-decoration:none;font-size:26px;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center}
+.hero{background:linear-gradient(160deg,var(--g),var(--g2));color:#fff;border-radius:18px;padding:22px 18px;margin:6px 0 12px}
+.hero .big{font-size:26px;font-weight:800;color:var(--o2);line-height:1.15}
+.hero p{margin:8px 0 0;color:#D6E8DC}
+.small-hero .act{font-size:22px;font-weight:800;color:var(--o2)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 14px 16px;margin:0 0 12px}
+.card h3{margin:0 0 10px;font-size:17px;color:var(--g)}
+.card.done{border-color:#7BB892;background:#F4FBF6}
+.f{display:block;margin:0 0 10px}.f span{display:block;font-size:14px;font-weight:600;margin:0 0 4px;color:var(--mu)}
+input[type=text],input[type=tel],input[type=number],input[type=date],select,textarea{width:100%;font:inherit;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#FFFEFA;color:var(--tx)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--o)}
+textarea.out{background:#FBF8EE}
+.out1{width:100%;font:13px monospace;padding:10px;border:1px solid var(--line);border-radius:10px;background:#FBF8EE}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;font:inherit;font-weight:700;padding:14px;border-radius:14px;border:0;background:var(--g);color:#fff;margin:8px 0 0;min-height:48px;cursor:pointer}
+.btn.sec{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+.btn.ghost{background:#FBF3DC;color:#6A4D08}
+.btn.danger{background:#B3261E}
+.btn.wa{background:#1FA855}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+.hint{font-size:14px;margin:-4px 0 10px;color:var(--mu)}
+.small{font-size:14px;color:var(--mu)}.small.light{color:#D6E8DC}.pad{padding:0 6px;text-align:center}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:15px}.chk input{width:22px;height:22px;flex-shrink:0;margin-top:1px;accent-color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.mod{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-decoration:none;color:var(--tx);min-height:118px}
+.mod .ico{font-size:26px}.mod b{font-size:15px;color:var(--g)}.mod small{color:var(--mu);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.stats b{display:block;font-size:20px;color:var(--g)}.stats span{font-size:12px;color:var(--mu)}
+.bar{height:12px;border-radius:6px;background:#EDE8D8;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--o),var(--o2))}
+.alert{display:block;background:#FFF4D6;border:1px solid var(--o);color:#6A4D08;border-radius:12px;padding:12px;margin:0 0 12px;text-decoration:none;font-weight:600}
+.alertc{background:#FFF8E6;border-color:var(--o)}
+.link{display:block;text-align:center;color:var(--g);font-weight:600;padding:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.chip{border:1.5px solid var(--o);background:#FFFBEF;color:#5A4206;border-radius:20px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}
+.seg{display:flex;gap:6px;margin:0 0 10px}.seg button{flex:1;padding:11px 6px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:600;color:var(--tx);cursor:pointer}
+.seg button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.pal{display:flex;gap:8px;flex-wrap:wrap}.pal button{width:44px;height:44px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.preview{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#eee}
+.qr{display:flex;justify-content:center;margin:10px 0 0}.qrimg{width:220px;height:220px;image-rendering:pixelated;border-radius:8px}
+.steps{padding-left:20px;margin:0}.steps li{margin:0 0 8px}
+.list{list-style:none;margin:0;padding:0}.list li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.list li>div:first-of-type{flex:1;min-width:0}.list li small{display:block;color:var(--mu)}.list li select{margin-top:6px;padding:8px}
+.list img,.list .ph{width:52px;height:52px;border-radius:10px;object-fit:cover;background:#F1EDE0;display:inline-flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.list .acts{display:flex;gap:4px}.list .acts button,.list .acts a{border:0;background:#F4F1E6;border-radius:10px;width:40px;height:40px;font-size:18px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.list li.muted{opacity:.55}
+.plain{margin:0;padding-left:18px}
+.thumb{display:block;max-width:120px;border-radius:10px;margin:8px 0 0}
+.tip{background:#F4FBF6;border-radius:10px;padding:10px;font-size:14px;margin:8px 0 0}
+.res{margin-top:10px}
+.shop .price{font-size:24px;font-weight:800;color:var(--g);margin:0 0 6px}
+.shop .prod h3{font-size:19px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#15301F;color:#fff;padding:12px 18px;border-radius:24px;font-weight:600;transition:transform .25s;z-index:20;max-width:90%}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>/* QRCode for JavaScript, (c) 2009 Kazuhiko Arase, MIT license — bundled from qrcode-terminal (Apache-2.0) */
+var AXQR=(function(){var M={};function req(n){return M[n.replace('./','')];}
+M['QRMode']=(function(){var module={exports:{}};var exports=module.exports;var require=req;
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+return module.exports;})();
+M['QRErrorCorrectLevel']=(function(){var module={exports:{}};var exports=module.exports;var require=req;
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+return module.exports;})();
+M['QRMath']=(function(){var module={exports:{}};var exports=module.exports;var require=req;
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+return module.exports;})();
+M['QRPolynomial']=(function(){var module={exports:{}};var exports=module.exports;var require=req;
+var QRMath = req('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+return module.exports;})();
+M['QRMaskPattern']=(function(){var module={exports:{}};var exports=module.exports;var require=req;
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+return module.exports;})();
+M['QR8bitByte']=(function(){var module={exports:{}};var exports=module.exports;var require=req;
+var QRMode = req('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+return module.exports;})();
+M['QRBitBuffer']=(function(){var module={exports:{}};var exports=module.exports;var require=req;
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+return module.exports;})();
+M['QRRSBlock']=(function(){var module={exports:{}};var exports=module.exports;var require=req;
+var QRErrorCorrectLevel = req('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+return module.exports;})();
+M['QRUtil']=(function(){var module={exports:{}};var exports=module.exports;var require=req;
+var QRMode = req('./QRMode');
+var QRPolynomial = req('./QRPolynomial');
+var QRMath = req('./QRMath');
+var QRMaskPattern = req('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+return module.exports;})();
+M['index']=(function(){var module={exports:{}};var exports=module.exports;var require=req;
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = req('./QR8bitByte');
+var QRUtil = req('./QRUtil');
+var QRPolynomial = req('./QRPolynomial');
+var QRRSBlock = req('./QRRSBlock');
+var QRBitBuffer = req('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+return module.exports;})();
+var QRCode=M['index'],EC=M['QRErrorCorrectLevel'];return function(text,level){var q=new QRCode(-1,EC[level||'M']);q.addData(text);q.make();return q;};})();</script>
+<script>/* AXENDIA IA START — v1 (sans serveur). Données stockées sur l'appareil de l'utilisateur. */
+(function () {
+  'use strict';
+
+  // ---------- stockage ----------
+  var KEY = 'axendia-start-v1';
+  var mem = null;
+  function load() {
+    try { var s = localStorage.getItem(KEY); if (s) return JSON.parse(s); } catch (e) {}
+    return mem;
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { mem = S; }
+  }
+  function blank() {
+    return {
+      consent: false, profil: { prenom: '', nom: '', activite: '', secteur: '', produit: '', pays: '225', tel: '', ville: '', logo: '' },
+      act: { slogan: '', description: '', cible: '', argument: '', offre: '', existe: false },
+      fb: { lien: '' }, produits: [], clients: [], defi: {}, compteurs: { affiches: 0 }, cree: Date.now()
+    };
+  }
+  var S = load() || blank();
+
+  // ---------- utilitaires ----------
+  function $(s, r) { return (r || document).querySelector(s); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function fcfa(n) { n = Math.round(Number(n) || 0); return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' FCFA'; }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function pick(arr, i) { return arr[((i % arr.length) + arr.length) % arr.length]; }
+  function toast(t) {
+    var el = $('#toast'); el.textContent = t; el.className = 'toast show';
+    clearTimeout(toast._t); toast._t = setTimeout(function () { el.className = 'toast'; }, 2200);
+  }
+  function copier(txt) {
+    function ok() { toast('Copié ✔'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(ok, function () { fallback(); });
+    } else fallback();
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); ok(); } catch (e) { toast('Copie impossible : sélectionne le texte'); }
+      document.body.removeChild(ta);
+    }
+  }
+  function nomActivite() { return S.profil.activite || 'Mon activité'; }
+
+  // ---------- numéro WhatsApp ----------
+  var PAYS = { '225': { nom: "Côte d'Ivoire", chiffres: 10 }, '229': { nom: 'Bénin', chiffres: 10 }, '228': { nom: 'Togo', chiffres: 8 }, '221': { nom: 'Sénégal', chiffres: 9 }, '226': { nom: 'Burkina Faso', chiffres: 8 }, '223': { nom: 'Mali', chiffres: 8 }, '237': { nom: 'Cameroun', chiffres: 9 } };
+  function numeroInternational(pays, tel) {
+    var d = String(tel || '').replace(/\D/g, '');
+    if (d.indexOf(pays) === 0 && d.length > PAYS[pays].chiffres) d = d.slice(pays.length);
+    if (d.indexOf('00' + pays) === 0) d = d.slice(2 + pays.length);
+    var attendu = (PAYS[pays] || { chiffres: 0 }).chiffres;
+    if (!attendu || d.length !== attendu) return { ok: false, local: d, attendu: attendu };
+    return { ok: true, intl: pays + d, local: d };
+  }
+  function lienWa(intl, message) { return 'https://wa.me/' + intl + (message ? '?text=' + encodeURIComponent(message) : ''); }
+  function numOk() { return numeroInternational(S.profil.pays, S.profil.tel); }
+  function formatTel(n) { var r = numOk(); if (!r.ok) return S.profil.tel; return '+' + S.profil.pays + ' ' + r.local.replace(/(\d{2})(?=\d)/g, '$1 ').trim(); }
+
+  // ---------- QR code ----------
+  function qrCanvas(text, taille, fg, bg) {
+    var q = AXQR(text, 'M'), n = q.getModuleCount(), marge = 4, tot = n + marge * 2;
+    var c = document.createElement('canvas'); c.width = c.height = taille;
+    var x = c.getContext('2d'), s = Math.max(1, Math.floor(taille / tot)), o = Math.floor((taille - s * tot) / 2);
+    x.fillStyle = bg || '#fff'; x.fillRect(0, 0, taille, taille); x.fillStyle = fg || '#000';
+    for (var r = 0; r < n; r++) for (var col = 0; col < n; col++) if (q.isDark(r, col)) x.fillRect(o + (col + marge) * s, o + (r + marge) * s, s, s);
+    return c;
+  }
+  function telecharger(canvas, nom) {
+    canvas.toBlob(function (b) {
+      var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = nom; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    }, 'image/png');
+  }
+
+  // ---------- images ----------
+  function lireImage(file, max, cb) {
+    var r = new FileReader();
+    r.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var k = Math.min(1, max / Math.max(img.width, img.height));
+        var c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        cb(c.toDataURL('image/jpeg', 0.82));
+      };
+      img.src = r.result;
+    };
+    r.readAsDataURL(file);
+  }
+  var imgCache = {};
+  function chargerImg(src, cb) {
+    if (!src) return cb(null);
+    if (imgCache[src]) return cb(imgCache[src]);
+    var i = new Image(); i.onload = function () { imgCache[src] = i; cb(i); }; i.onerror = function () { cb(null); }; i.src = src;
+  }
+
+  // ---------- encodage boutique (lien public) ----------
+  function b64u(bytes) { var s = ''; for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function deb64u(t) { t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; var s = atob(t), b = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; }
+  function encoderBoutique(obj) {
+    var bytes = new TextEncoder().encode(JSON.stringify(obj));
+    if (window.CompressionStream) {
+      var cs = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+      return new Response(cs).arrayBuffer().then(function (ab) { return 'z' + b64u(new Uint8Array(ab)); });
+    }
+    return Promise.resolve('b' + b64u(bytes));
+  }
+  function decoderBoutique(t) {
+    var bytes = deb64u(t.slice(1));
+    if (t[0] === 'z') {
+      var ds = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+      return new Response(ds).text().then(JSON.parse);
+    }
+    return Promise.resolve(JSON.parse(new TextDecoder().decode(bytes)));
+  }
+  function donneesBoutique() {
+    var r = numOk();
+    return {
+      v: 1, n: nomActivite(), s: S.act.slogan, d: S.act.description, v2: S.profil.ville, t: r.ok ? r.intl : '',
+      p: S.produits.filter(function (p) { return !p.cache; }).map(function (p) { return { n: p.nom, x: Number(p.prix) || 0, d: p.desc || '' }; })
+    };
+  }
+  function baseUrl() { return location.href.split('#')[0]; }
+
+  // ---------- générateurs de textes (sans IA payante) ----------
+  function ctx(extra) {
+    var p = S.produits[0] || {};
+    var o = {
+      act: nomActivite(), prod: (extra && extra.prod) || S.profil.produit || p.nom || 'mon produit', prix: (extra && extra.prix) ? fcfa(extra.prix) : (p.prix ? fcfa(p.prix) : ''),
+      ville: S.profil.ville || 'ta ville', cible: S.act.cible || 'toi', prenom: S.profil.prenom || '', secteur: S.profil.secteur || 'mon domaine'
+    };
+    o.prixTxt = o.prix ? ' à ' + o.prix : '';
+    return o;
+  }
+  function f(t, c) { return t.replace(/\{(\w+)\}/g, function (_, k) { return c[k] != null ? c[k] : ''; }); }
+
+  var MODELES = {
+    vente: {
+      label: 'Texte de vente',
+      professionnelle: ['{act} vous présente {prod}{prixTxt}.\nUn produit de qualité, sélectionné avec soin pour répondre à vos besoins.\n📍 {ville}\n📲 Commandez directement sur WhatsApp : {lien}', 'Vous cherchez {prod} ? {act} vous le propose{prixTxt}.\nService sérieux, réponse rapide, livraison à convenir.\nÉcrivez-nous : {lien}'],
+      amicale: ['Coucou ! 😊 J\'ai {prod}{prixTxt} pour toi.\nC\'est {act}, ici à {ville}. Écris-moi, je te réponds vite 👉 {lien}', 'Hello la famille ! {prod} est disponible chez {act}{prixTxt} 🙌\nDis-moi en privé si ça t\'intéresse : {lien}'],
+      persuasive: ['🔥 {prod}{prixTxt} : c\'est le moment !\nPourquoi attendre ? {act} te le propose maintenant, à {ville}.\nStock limité : réserve le tien sur WhatsApp 👉 {lien}', '✅ Qualité ✅ Prix clair ✅ Réponse rapide\n{prod}{prixTxt} chez {act}.\nClique ici et commande en 1 minute : {lien}']
+    },
+    facebook: {
+      label: 'Publication Facebook',
+      professionnelle: ['📢 {act} — {ville}\n\nNous proposons {prod}{prixTxt}.\nNotre engagement : un produit de qualité et un service à l\'écoute.\n\n👉 Pour commander ou poser une question, écrivez-nous sur WhatsApp : {lien}\n\n#{tag} #{villeTag}'],
+      amicale: ['Bonjour à tous ! 👋\nJe lance {act} à {ville} et je suis fier(e) de vous présenter {prod}{prixTxt}.\nVotre soutien compte énormément : likez, partagez et écrivez-moi si ça vous intéresse 🙏\n👉 {lien}\n\n#{tag} #{villeTag}'],
+      persuasive: ['⚡ NOUVEAU chez {act} !\n{prod}{prixTxt}.\nLes premiers clients sont servis en priorité. Ne laisse pas passer ta chance !\n👉 Commande maintenant sur WhatsApp : {lien}\n\n#{tag} #{villeTag}']
+    },
+    statut: {
+      label: 'Statut WhatsApp',
+      professionnelle: ['{prod}{prixTxt} — disponible chez {act}. Écrivez-nous en privé.'],
+      amicale: ['Qui veut {prod} ? 😍 Dispo{prixTxt}. Écris-moi en privé !'],
+      persuasive: ['⏳ Derniers {prod} disponibles{prixTxt}. Premier message, premier servi !']
+    },
+    description: {
+      label: 'Description de produit',
+      professionnelle: ['{prod} — {act}\nPrix : {prixSeul}\nDisponible à {ville}. Commande et informations sur WhatsApp.'],
+      amicale: ['{prod}, c\'est le petit plaisir que tu mérites 😊 Seulement {prixSeul}, disponible à {ville}.'],
+      persuasive: ['{prod} : le choix malin à {prixSeul}. Qualité vérifiée, quantité limitée. Commande vite !']
+    },
+    objection: {
+      label: 'Réponse aux objections',
+      professionnelle: ['« C\'est cher » → Je comprends. Ce prix comprend la qualité du produit et notre service. Si tu veux, je peux te proposer une formule adaptée à ton budget.', '« Je vais réfléchir » → Bien sûr, prends ton temps. Puis-je te poser une question : qu\'est-ce qui te fait hésiter ? Je peux peut-être t\'aider à décider.', '« Est-ce que c\'est fiable ? » → C\'est une bonne question. Je peux t\'envoyer des photos réelles et tu peux vérifier le produit à la livraison.'],
+      amicale: ['« C\'est cher » → Je te comprends 😊 Dis-moi ton budget, on va trouver une solution ensemble.', '« Je vais réfléchir » → Pas de souci ! Je te garde l\'info, écris-moi quand tu veux 👍'],
+      persuasive: ['« C\'est cher » → Compare la qualité : tu paies une fois et tu es tranquille. Et je te réserve le produit dès maintenant si tu veux.', '« Je vais réfléchir » → D\'accord ! Juste pour info, il m\'en reste peu. Je te le mets de côté jusqu\'à demain ?']
+    },
+    relance: {
+      label: 'Message de relance',
+      professionnelle: ['Bonjour {client}, je reviens vers vous concernant {prod}. Est-il toujours d\'actualité pour vous ? Je reste disponible. {act}'],
+      amicale: ['Coucou {client} 😊 Tu m\'avais parlé de {prod}. Tu le veux toujours ? Je te le garde si tu veux !'],
+      persuasive: ['Bonjour {client} ! Il me reste quelques {prod}. Je te le réserve aujourd\'hui ? Réponds simplement OUI 👍']
+    },
+    fidelite: {
+      label: 'Message de fidélisation',
+      professionnelle: ['Bonjour {client}, merci pour votre confiance ! Votre satisfaction est notre priorité. N\'hésitez pas à nous recommander à vos proches. {act}'],
+      amicale: ['Merci {client} pour ta commande 🙏 J\'espère que tu es satisfait(e) ! Si tu as un ami intéressé, pense à moi 😊'],
+      persuasive: ['Merci {client} ! 🎁 Pour te remercier, ta prochaine commande sera prioritaire. Et si tu recommandes un ami, dis-lui de venir de ta part !']
+    },
+    video: {
+      label: 'Script vidéo courte (30 s)',
+      professionnelle: ['🎬 0-3 s (accroche) : « Vous cherchez {prod} à {ville} ? »\n🎬 3-15 s : montrer le produit en gros plan, sous plusieurs angles.\n🎬 15-25 s : « Chez {act}, {prod}{prixTxt}, avec un service rapide. »\n🎬 25-30 s : « Écrivez-nous sur WhatsApp, le lien est en description. »'],
+      amicale: ['🎬 0-3 s : « Regarde ce que j\'ai pour toi aujourd\'hui ! » (sourire)\n🎬 3-15 s : déballer ou utiliser {prod} devant la caméra.\n🎬 15-25 s : « C\'est {act}, à {ville}, et c\'est{prixTxt}. »\n🎬 25-30 s : « Écris-moi en privé, je te réponds vite ! »'],
+      persuasive: ['🎬 0-3 s : « STOP ! Ne scrolle pas si tu veux {prod}. »\n🎬 3-15 s : montrer le problème, puis le produit comme solution.\n🎬 15-25 s : « {prod}{prixTxt}, quantité limitée. »\n🎬 25-30 s : « Clique sur le lien WhatsApp maintenant ! »']
+    }
+  };
+  function genTexte(type, ton, i, extra) {
+    var c = ctx(extra), m = MODELES[type][ton];
+    var r = numOk();
+    c.lien = r.ok ? lienWa(r.intl, 'Bonjour ' + c.act + ', je suis intéressé(e) par ' + c.prod + '.') : '[ton lien WhatsApp]';
+    c.prixSeul = c.prix || '[prix]';
+    c.client = (extra && extra.client) || '[prénom]';
+    c.tag = (c.act || '').replace(/[^A-Za-zÀ-ÿ0-9]/g, '') || 'MonBusiness';
+    c.villeTag = (S.profil.ville || 'Abidjan').replace(/[^A-Za-zÀ-ÿ0-9]/g, '');
+    return f(pick(m, i), c);
+  }
+
+  // ---------- générateurs "Mon activité" ----------
+  var SECTEURS = ['Beauté et cosmétique', 'Mode et vêtements', 'Alimentation et boissons', 'Bien-être et santé naturelle', 'Téléphones et électronique', 'Services (coiffure, couture, réparation...)', 'Formation et coaching', 'Maison et décoration', 'Agriculture et élevage', 'Autre'];
+  function suggNoms(i) {
+    var base = (S.profil.produit || S.profil.secteur || 'Business').split(' ')[0];
+    base = base.charAt(0).toUpperCase() + base.slice(1);
+    var pr = S.profil.prenom || 'Mon';
+    var v = S.profil.ville || 'Abidjan';
+    var l = [base + ' Express ' + v, pr + ' ' + base + ' Shop', 'Le Coin ' + base, base + ' Premium', 'Chez ' + pr, base + ' & Co', 'Maison ' + pr, base + ' Pro ' + v, 'Ivoire ' + base, base + ' Plus'];
+    return [pick(l, i), pick(l, i + 3), pick(l, i + 6)];
+  }
+  var SLOGANS = ['La qualité à portée de main', 'Votre satisfaction, notre fierté', 'Simple, rapide, fiable', 'Le bon produit, au bon prix', 'Ici, chaque client compte', 'La confiance avant tout', 'Votre style, notre passion', 'Toujours là pour vous servir'];
+  function genDescription() {
+    var c = ctx();
+    return c.act + ' propose ' + c.prod + ' à ' + c.ville + '. Notre objectif : offrir des produits de qualité, des prix clairs et un service rapide sur WhatsApp. Commandez en un message, nous vous répondons vite.';
+  }
+  function genCible() {
+    var s = (S.profil.secteur || '').toLowerCase();
+    if (s.indexOf('beauté') >= 0) return 'Femmes et hommes de 18 à 45 ans à ' + (S.profil.ville || 'Abidjan') + ', soucieux de leur apparence, actifs sur WhatsApp et Facebook.';
+    if (s.indexOf('mode') >= 0) return 'Jeunes actifs et étudiants de ' + (S.profil.ville || 'Abidjan') + ' qui aiment être bien habillés à petit prix.';
+    if (s.indexOf('aliment') >= 0) return 'Familles, bureaux et étudiants de ton quartier qui veulent manger bon, vite et à prix raisonnable.';
+    if (s.indexOf('électro') >= 0) return 'Jeunes et professionnels qui cherchent des accessoires fiables avec un vendeur joignable.';
+    return 'Personnes de ' + (S.profil.ville || 'ta ville') + ' et de ton entourage qui ont besoin de ' + (S.profil.produit || 'ton produit') + ' et qui achètent sur WhatsApp.';
+  }
+  function genArgument() {
+    var c = ctx();
+    return '1. Qualité : ' + c.prod + ' sélectionné avec soin.\n2. Prix clair' + (c.prix ? ' : ' + c.prix : '') + ', sans surprise.\n3. Proximité : basé à ' + c.ville + ', joignable sur WhatsApp.\n4. Rapidité : réponse et livraison rapides.';
+  }
+  function genOffre() {
+    var c = ctx();
+    return 'Offre de lancement : ' + c.prod + (c.prix ? ' à ' + c.prix : '') + ', avec livraison à convenir à ' + c.ville + '. Réserve le tien sur WhatsApp.';
+  }
+
+  // ---------- défi 7 jours ----------
+  var DEFI = [
+    { t: 'Définir mon activité et mon offre', taches: ['Remplir « Mon activité » : nom, slogan, description', 'Écrire mon offre simple', 'Ajouter mon premier produit dans « Ma boutique »'], conseil: 'Commence petit : un seul produit bien présenté vaut mieux que dix mal présentés.', go: 'activite' },
+    { t: 'Configurer WhatsApp Business', taches: ['Installer WhatsApp Business', 'Mettre une photo nette et la description', 'Activer le message d\'accueil et le message d\'absence', 'Créer 3 réponses rapides'], conseil: 'Ton profil est ta vitrine : photo nette, description claire, horaires à jour.', go: 'whatsapp' },
+    { t: 'Créer ou optimiser ma page Facebook', taches: ['Créer la page (ou mettre à jour la mienne)', 'Ajouter la description et la photo de couverture', 'Ajouter le bouton WhatsApp', 'Publier ma première publication'], conseil: 'Invite tes amis à aimer ta page : les premiers « J\'aime » viennent de ton entourage.', go: 'facebook' },
+    { t: 'Créer ma première affiche commerciale', taches: ['Prendre une belle photo du produit, à la lumière du jour', 'Créer l\'affiche dans le Studio', 'Télécharger l\'affiche en format statut'], conseil: 'Une photo nette et lumineuse fait plus vendre qu\'un long texte.', go: 'affiches' },
+    { t: 'Publier et prospecter de manière responsable', taches: ['Publier l\'affiche en statut WhatsApp', 'Publier sur ma page Facebook avec le lien', 'Envoyer un message personnel à 10 contacts proches'], conseil: 'Pas de spam : écris à des personnes que tu connais, un message à la fois, et respecte ceux qui disent non.', go: 'textes' },
+    { t: 'Suivre les prospects intéressés', taches: ['Noter chaque personne intéressée dans « Mes clients »', 'Relancer gentiment ceux qui n\'ont pas répondu', 'Confirmer au moins une commande'], conseil: 'La vente se fait souvent à la relance : un message poli 24 h après suffit.', go: 'clients' },
+    { t: 'Analyser mes résultats', taches: ['Regarder mon tableau de bord : prospects, commandes, ventes', 'Noter ce qui a le mieux marché', 'Préparer 3 publications pour la semaine prochaine'], conseil: 'Garde ce qui marche, change ce qui ne marche pas. Chaque semaine, tu progresses.', go: 'clients' }
+  ];
+  function defiProgress() {
+    var tot = 0, ok = 0;
+    DEFI.forEach(function (j, i) { j.taches.forEach(function (_, k) { tot++; if (S.defi[i + '-' + k]) ok++; }); });
+    return { tot: tot, ok: ok, pct: Math.round(ok * 100 / tot) };
+  }
+
+  // ---------- vues ----------
+  var MODULES = [
+    ['activite', '💼', 'Mon activité', 'Nom, slogan, description, offre'],
+    ['whatsapp', '💬', 'Mon WhatsApp Business', 'Lien, QR code, messages prêts'],
+    ['facebook', '📘', 'Ma page Facebook', 'Guide et textes de la page'],
+    ['affiches', '🎨', 'Studio d\'affiches', 'Affiches avec QR code en PNG'],
+    ['textes', '✍️', 'Assistant textes', 'Ventes, statuts, relances'],
+    ['boutique', '🛍️', 'Ma mini-boutique', 'Produits et lien à partager'],
+    ['clients', '📒', 'Mes clients', 'Prospects, commandes, ventes'],
+    ['defi', '🏆', 'Mon défi 7 jours', 'Un pas chaque jour']
+  ];
+
+  function header(titre, retour) {
+    return '<header class="top">' + (retour ? '<a class="back" href="#/accueil" aria-label="Retour">←</a>' : '<span class="logo">AX</span>') +
+      '<div><div class="t1">' + esc(titre) + '</div><div class="t2">AXENDIA IA START</div></div></header>';
+  }
+  function champ(id, label, val, ph, type) {
+    return '<label class="f"><span>' + esc(label) + '</span><input id="' + id + '" type="' + (type || 'text') + '" value="' + esc(val) + '" placeholder="' + esc(ph || '') + '"></label>';
+  }
+  function zone(id, label, val, rows) {
+    return '<label class="f"><span>' + esc(label) + '</span><textarea id="' + id + '" rows="' + (rows || 3) + '">' + esc(val) + '</textarea></label>';
+  }
+  function bloc(titre, contenu) { return '<section class="card"><h3>' + esc(titre) + '</h3>' + contenu + '</section>'; }
+  function txtCopiable(id, txt, rows) {
+    return '<textarea class="out" id="' + id + '" rows="' + (rows || 4) + '">' + esc(txt) + '</textarea><div class="row"><button class="btn sec" data-copy="' + id + '">📋 Copier</button><button class="btn sec" data-share="' + id + '">📤 Partager</button></div>';
+  }
+  function selPays(id, val) {
+    return '<label class="f"><span>Pays</span><select id="' + id + '">' + Object.keys(PAYS).map(function (k) { return '<option value="' + k + '"' + (k === val ? ' selected' : '') + '>' + PAYS[k].nom + ' (+' + k + ')</option>'; }).join('') + '</select></label>';
+  }
+
+  // Consentement + démarrage
+  function vConsent() {
+    return header('Bienvenue') + '<main><section class="hero"><div class="big">Mon premier business digital</div><p>En 15 minutes, configure ton activité, ton WhatsApp Business, tes affiches et ta mini-boutique.</p></section>' +
+      bloc('Avant de commencer', '<p class="small">Tes informations restent <b>sur ton téléphone</b>. Elles ne sont envoyées à personne. Seuls les éléments de ta mini-boutique sont visibles par les personnes à qui tu envoies son lien.</p><p class="small">Tu peux tout effacer à tout moment dans « Paramètres ». Cette application t\'aide à présenter et promouvoir ton activité ; elle ne garantit aucun revenu : tes résultats dépendent de ton travail.</p><label class="chk"><input type="checkbox" id="cs"> J\'ai compris et j\'accepte</label><button class="btn" id="go-start">Commencer</button>') + '</main>';
+  }
+  function vDemarrage() {
+    var p = S.profil;
+    return header('Démarrage', !!S.profil.activite) + '<main>' + bloc('1. Qui es-tu ?', champ('d-prenom', 'Prénom', p.prenom, 'Ex. Awa') + champ('d-nom', 'Nom', p.nom, 'Ex. Koné')) +
+      bloc('2. Ton activité', champ('d-activite', 'Nom de ton activité', p.activite, 'Ex. Awa Beauté (ou laisse vide, on t\'aide)') +
+        '<label class="f"><span>Secteur</span><select id="d-secteur"><option value="">Choisir…</option>' + SECTEURS.map(function (s) { return '<option' + (s === p.secteur ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') + '</select></label>' +
+        champ('d-produit', 'Produit ou service à vendre', p.produit, 'Ex. Savon naturel au karité')) +
+      bloc('3. Ton contact', selPays('d-pays', p.pays) + champ('d-tel', 'Ton numéro WhatsApp Business', p.tel, 'Ex. 07 00 00 00 00', 'tel') + '<div class="hint" id="d-telmsg"></div>' + champ('d-ville', 'Ta ville', p.ville, 'Ex. Abidjan')) +
+      bloc('4. Ton logo ou ta photo (facultatif)', '<input type="file" accept="image/*" id="d-logo">' + (p.logo ? '<img class="thumb" src="' + p.logo + '" alt="Logo">' : '')) +
+      '<button class="btn" id="d-save">Enregistrer et continuer</button></main>';
+  }
+
+  function vAccueil() {
+    var dp = defiProgress(), r = numOk();
+    var nb = S.clients.length, cmd = S.clients.filter(function (c) { return c.statut === 'Commande confirmée' || c.statut === 'Livré'; }).length;
+    var alerte = !r.ok ? '<a class="alert" href="#/demarrage">⚠️ Ajoute ton numéro WhatsApp pour activer tes liens et QR codes</a>' : '';
+    return header('Bonjour ' + (S.profil.prenom || '') + ' 👋') + '<main>' +
+      '<section class="hero small-hero"><div class="act">' + esc(nomActivite()) + '</div><div>' + esc(S.act.slogan || 'Mon premier business digital') + '</div></section>' + alerte +
+      '<section class="card"><h3>Mon défi 7 jours</h3><div class="bar"><i style="width:' + dp.pct + '%"></i></div><p class="small">' + dp.ok + ' tâches sur ' + dp.tot + ' · ' + dp.pct + ' %</p><a class="btn sec" href="#/defi">Voir mon défi</a></section>' +
+      '<div class="stats"><div><b>' + S.produits.length + '</b><span>produits</span></div><div><b>' + nb + '</b><span>contacts</span></div><div><b>' + cmd + '</b><span>commandes</span></div></div>' +
+      '<nav class="grid">' + MODULES.map(function (m) { return '<a class="mod" href="#/' + m[0] + '"><span class="ico">' + m[1] + '</span><b>' + esc(m[2]) + '</b><small>' + esc(m[3]) + '</small></a>'; }).join('') + '</nav>' +
+      '<a class="link" href="#/parametres">⚙️ Paramètres, sauvegarde et installation</a></main>';
+  }
+
+  var gi = 0; // index de variante
+  function vActivite() {
+    var a = S.act, n = suggNoms(gi);
+    return header('Mon activité', true) + '<main>' +
+      bloc('Mon nom commercial', champ('a-nom', 'Nom de mon activité', S.profil.activite, 'Ex. Awa Beauté') + '<p class="small">Idées :</p><div class="chips">' + n.map(function (x) { return '<button class="chip" data-nom="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div><button class="btn ghost" data-regen="1">🔄 Autres idées</button>') +
+      bloc('Mon slogan', champ('a-slogan', 'Slogan', a.slogan, 'Une phrase courte') + '<div class="chips">' + [pick(SLOGANS, gi), pick(SLOGANS, gi + 3)].map(function (x) { return '<button class="chip" data-slogan="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>') +
+      bloc('Ma présentation', zone('a-description', 'Description professionnelle', a.description, 4) + '<button class="btn ghost" data-gen="description">✨ Proposer</button>') +
+      bloc('Ma clientèle cible', zone('a-cible', 'Mes clients idéaux', a.cible, 3) + '<button class="btn ghost" data-gen="cible">✨ Proposer</button>') +
+      bloc('Mon argumentaire', zone('a-argument', 'Pourquoi acheter chez moi', a.argument, 5) + '<button class="btn ghost" data-gen="argument">✨ Proposer</button>') +
+      bloc('Mon offre simple', zone('a-offre', 'Mon offre', a.offre, 3) + '<button class="btn ghost" data-gen="offre">✨ Proposer</button>') +
+      '<button class="btn" id="a-save">Enregistrer</button></main>';
+  }
+
+  function vWhatsapp() {
+    var r = numOk(), c = ctx();
+    var msgDefaut = 'Bonjour ' + nomActivite() + ', je viens de voir votre annonce et je suis intéressé(e).';
+    var lien = r.ok ? lienWa(r.intl, msgDefaut) : '';
+    var accueil = 'Bonjour et bienvenue chez ' + nomActivite() + ' ! 👋 Merci pour votre message. Dites-nous ce qui vous intéresse, nous vous répondons très vite.';
+    var absence = 'Merci pour votre message ! ' + nomActivite() + ' est fermé pour le moment. Nous vous répondons dès notre retour. 🙏';
+    var rapides = '/prix → Le prix de ' + c.prod + ' est de ' + (c.prix || '[prix]') + '.\n/livraison → Nous livrons à ' + c.ville + '. Indiquez-nous votre quartier pour le délai et les frais.\n/commande → Pour commander, envoyez : votre nom, le produit, la quantité et votre quartier.\n/merci → Merci pour votre confiance ! À très bientôt chez ' + nomActivite() + '.';
+    return header('Mon WhatsApp Business', true) + '<main>' +
+      bloc('Mon lien WhatsApp', selPays('w-pays', S.profil.pays) + champ('w-tel', 'Mon numéro WhatsApp Business', S.profil.tel, 'Ex. 07 00 00 00 00', 'tel') + '<div class="hint" id="w-telmsg">' + (r.ok ? '✅ Numéro valide : +' + esc(r.intl) : (S.profil.tel ? '⚠️ Numéro incomplet : ' + (PAYS[S.profil.pays] || {}).chiffres + ' chiffres attendus' : '')) + '</div>' +
+        zone('w-msg', 'Message que le client verra déjà écrit', msgDefaut, 2) +
+        '<button class="btn" id="w-gen">Générer mon lien et mon QR code</button><div id="w-res">' + (r.ok ? resLien(lien) : '') + '</div>' +
+        '<p class="small">Ce lien <b>ouvre</b> une conversation avec toi, avec le message déjà écrit. Le client choisit de l\'envoyer : rien n\'est envoyé automatiquement.</p>') +
+      bloc('Configurer mon profil (guide)', '<ol class="steps"><li>Installe <b>WhatsApp Business</b> (gratuit) et utilise ton numéro professionnel.</li><li>Ouvre <b>Paramètres → Outils pour les entreprises → Profil d\'entreprise</b>.</li><li>Mets ton logo ou une photo nette, le nom <b>' + esc(nomActivite()) + '</b>, ta catégorie, tes horaires et ta ville.</li><li>Colle ta description (ci-dessous).</li><li>Active le message d\'accueil, le message d\'absence et les réponses rapides (ci-dessous).</li><li>Dans <b>Catalogue</b>, ajoute chaque produit avec photo, prix et description.</li></ol>') +
+      bloc('Ma description', txtCopiable('w-desc', (S.act.description || genDescription()).slice(0, 256), 3) + '<p class="small">Limite d\'environ 256 caractères sur WhatsApp.</p>') +
+      bloc('Message d\'accueil', txtCopiable('w-acc', accueil, 3)) +
+      bloc('Message d\'absence', txtCopiable('w-abs', absence, 3)) +
+      bloc('Réponses rapides', txtCopiable('w-rap', rapides, 6) + '<p class="small">Dans <b>Outils pour les entreprises → Réponses rapides</b>, crée chaque raccourci (/prix, /livraison…) avec le texte qui suit la flèche.</p>') +
+      bloc('Message de vente', txtCopiable('w-vente', genTexte('vente', 'amicale', 0), 4)) +
+      bloc('Message de relance', txtCopiable('w-rel', genTexte('relance', 'amicale', 0), 3)) + '</main>';
+  }
+  function resLien(lien) {
+    return '<div class="res"><input class="out1" id="w-lien" readonly value="' + esc(lien) + '"><div class="row"><button class="btn sec" data-copyval="w-lien">📋 Copier le lien</button><a class="btn sec" target="_blank" rel="noopener" href="' + esc(lien) + '">▶ Tester</a></div><div class="qr" id="w-qr"></div><button class="btn sec" id="w-qrdl">⬇️ Télécharger le QR code</button></div>';
+  }
+
+  function vFacebook() {
+    var c = ctx(), r = numOk();
+    var cat = { 'Beauté et cosmétique': 'Produits de beauté, cosmétiques et soins personnels', 'Mode et vêtements': 'Magasin de vêtements', 'Alimentation et boissons': 'Restaurant / Traiteur', 'Bien-être et santé naturelle': 'Santé et bien-être', 'Téléphones et électronique': 'Magasin d\'électronique', 'Formation et coaching': 'Éducation', 'Maison et décoration': 'Décoration intérieure' }[S.profil.secteur] || 'Entreprise locale';
+    var bio = (S.act.slogan || 'La qualité à portée de main') + ' · ' + c.prod + ' à ' + c.ville + ' · Commande sur WhatsApp 👇';
+    var cal = ['Jour 1 : Présentation de ' + c.act + ' (qui je suis, ce que je vends).', 'Jour 2 : Photo du produit phare avec le prix et le lien WhatsApp.', 'Jour 3 : Conseil utile lié à ton secteur (montre que tu t\'y connais).', 'Jour 4 : Ton affiche du Studio + « premiers clients servis en priorité ».', 'Jour 5 : Les coulisses : comment tu prépares ou choisis tes produits.', 'Jour 6 : Témoignage ou réaction d\'un client (avec son accord).', 'Jour 7 : Question à ta communauté : « Quel produit voulez-vous voir ensuite ? »'].join('\n');
+    return header('Ma page Facebook', true) + '<main>' +
+      bloc('Guide : créer ma page', '<ol class="steps"><li>Ouvre Facebook, touche le <b>menu ☰</b> puis <b>Pages</b> → <b>Créer</b>.</li><li>Colle le <b>nom</b> et la <b>catégorie</b> proposés ci-dessous.</li><li>Ajoute la <b>bio</b>, puis la <b>photo de profil</b> (ton logo) et la <b>photo de couverture</b>.</li><li>Dans les paramètres de la page, ajoute le bouton <b>« Envoyer un message WhatsApp »</b> avec ton numéro, si l\'option est disponible pour toi.</li><li>Publie ta <b>première publication</b> (ci-dessous) et invite tes amis à aimer la page.</li></ol><p class="small">L\'application ne crée pas la page à ta place : tu la crées toi-même en suivant ces étapes.</p>') +
+      bloc('Nom de la page', txtCopiable('fb-nom', c.act, 1)) + bloc('Catégorie suggérée', txtCopiable('fb-cat', cat, 1)) +
+      bloc('Bio courte', txtCopiable('fb-bio', bio, 2)) + bloc('Description', txtCopiable('fb-desc', S.act.description || genDescription(), 4)) +
+      bloc('Photo de couverture', '<p class="small">Crée une affiche dans le <a href="#/affiches">Studio</a> au format carré ou portrait, ou utilise une photo lumineuse de tes produits avec ton nom.</p>') +
+      bloc('Première publication', txtCopiable('fb-post', genTexte('facebook', 'amicale', 0), 7)) +
+      bloc('Calendrier des 7 premiers jours', txtCopiable('fb-cal', cal, 8)) +
+      bloc('Ma page existe déjà ?', champ('fb-lien', 'Lien de ma page Facebook', S.fb.lien, 'https://facebook.com/...') + '<button class="btn sec" id="fb-save">Enregistrer le lien</button>' + (S.fb.lien ? '<p class="small"><a target="_blank" rel="noopener" href="' + esc(S.fb.lien) + '">Ouvrir ma page</a></p>' : '')) + '</main>';
+  }
+
+  // ---- Studio d'affiches ----
+  var A = { prodId: '', nom: '', prix: '', desc: '', promo: '', photo: '', format: '1080x1350', modele: 0, c1: '#0B3A26', c2: '#D9A82B', titre: '' };
+  var PALETTES = [['#0B3A26', '#D9A82B'], ['#7A1F3D', '#F2C14E'], ['#12355B', '#F28C28'], ['#1E1E1E', '#E8C65A'], ['#5B2A86', '#FFD166'], ['#0E6E5C', '#FFFFFF']];
+  function vAffiches() {
+    if (!A.nom && S.produits[0]) chargerProduitAffiche(S.produits[0].id);
+    return header('Studio d\'affiches', true) + '<main>' +
+      bloc('1. Mon produit', (S.produits.length ? '<label class="f"><span>Choisir un produit de ma boutique</span><select id="af-prod"><option value="">— Nouveau —</option>' + S.produits.map(function (p) { return '<option value="' + p.id + '"' + (p.id === A.prodId ? ' selected' : '') + '>' + esc(p.nom) + '</option>'; }).join('') + '</select></label>' : '') +
+        champ('af-nom', 'Nom du produit ou service', A.nom, 'Ex. Savon au karité') + champ('af-prix', 'Prix en FCFA', A.prix, 'Ex. 5000', 'number') + zone('af-desc', 'Courte description', A.desc, 2) + champ('af-promo', 'Promotion (facultatif)', A.promo, 'Ex. -10 % cette semaine') + champ('af-titre', 'Titre accrocheur', A.titre, 'Ex. Ta peau mérite le meilleur') +
+        '<label class="f"><span>Photo du produit</span><input type="file" accept="image/*" id="af-photo"></label>') +
+      bloc('2. Style', '<div class="seg" id="af-fmt">' + [['1080x1080', 'Carré'], ['1080x1350', 'Portrait'], ['1080x1920', 'Statut']].map(function (x) { return '<button data-fmt="' + x[0] + '" class="' + (A.format === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+        '<div class="seg" id="af-mod">' + ['Élégant', 'Promo', 'Épuré'].map(function (x, i) { return '<button data-mod="' + i + '" class="' + (A.modele === i ? 'on' : '') + '">' + x + '</button>'; }).join('') + '</div>' +
+        '<div class="pal">' + PALETTES.map(function (p, i) { return '<button aria-label="Couleurs ' + (i + 1) + '" data-pal="' + i + '" style="background:linear-gradient(135deg,' + p[0] + ' 55%,' + p[1] + ' 55%)"></button>'; }).join('') + '</div>') +
+      '<section class="card"><h3>3. Aperçu</h3><canvas id="af-canvas" class="preview"></canvas><button class="btn" id="af-dl">⬇️ Télécharger l\'affiche (PNG)</button></section>' +
+      bloc('4. Texte à publier avec l\'affiche', '<p class="small">Une image n\'est pas cliquable : publie ce texte avec ton affiche pour que le lien WhatsApp fonctionne.</p>' + txtCopiable('af-texte', texteAffiche(), 5)) + '</main>';
+  }
+  function texteAffiche() {
+    var r = numOk(), msg = 'Bonjour ' + nomActivite() + ', je suis intéressé(e) par ' + (A.nom || 'votre produit') + (A.prix ? ' à ' + fcfa(A.prix) : '') + '.';
+    return (A.titre ? A.titre + '\n\n' : '') + (A.nom || 'Mon produit') + (A.prix ? ' — ' + fcfa(A.prix) : '') + (A.promo ? '\n🎁 ' + A.promo : '') + (A.desc ? '\n' + A.desc : '') + '\n\n📲 Commande sur WhatsApp : ' + (r.ok ? lienWa(r.intl, msg) : '[ajoute ton numéro dans Démarrage]') + '\n— ' + nomActivite();
+  }
+  function chargerProduitAffiche(id) {
+    var p = S.produits.filter(function (x) { return x.id === id; })[0];
+    if (!p) return; A.prodId = p.id; A.nom = p.nom; A.prix = p.prix; A.desc = p.desc || ''; A.photo = p.photo || '';
+  }
+  function wrap(x, text, maxW) {
+    var words = String(text).split(/\s+/), lines = [], cur = '';
+    words.forEach(function (w) { var t = cur ? cur + ' ' + w : w; if (x.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; });
+    if (cur) lines.push(cur); return lines;
+  }
+  function fitFont(x, text, weight, size, maxW, min) {
+    var s = size; do { x.font = weight + ' ' + s + 'px ' + FONT; s -= 2; } while (x.measureText(text).width > maxW && s > (min || 20)); return s + 2;
+  }
+  var FONT = '"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+  function dessinerAffiche(canvas, cb) {
+    var wh = A.format.split('x'), W = +wh[0], H = +wh[1];
+    canvas.width = W; canvas.height = H;
+    var x = canvas.getContext('2d'), c1 = A.c1, c2 = A.c2, r = numOk();
+    var msg = 'Bonjour ' + nomActivite() + ', je suis intéressé(e) par ' + (A.nom || 'votre produit') + (A.prix ? ' à ' + fcfa(A.prix) : '') + '.';
+    chargerImg(A.photo, function (img) {
+      chargerImg(S.profil.logo, function (logo) {
+        var clair = A.modele === 2;
+        x.fillStyle = clair ? '#FAF8F2' : c1; x.fillRect(0, 0, W, H);
+        if (A.modele === 1) { x.fillStyle = c2; x.beginPath(); x.arc(W * 0.85, H * 0.12, W * 0.45, 0, 6.3); x.fill(); x.globalAlpha = 1; }
+        var txtCol = clair ? c1 : '#FFFFFF', accent = clair ? c1 : c2;
+        // en-tête
+        var y = 60;
+        if (logo) { var lh = 90; var lw = logo.width * lh / logo.height; x.save(); x.beginPath(); x.arc(70 + lh / 2, y + lh / 2, lh / 2, 0, 6.3); x.clip(); x.drawImage(logo, 70, y, lw, lh); x.restore(); }
+        x.fillStyle = A.modele === 1 ? '#FFFFFF' : accent; x.textBaseline = 'middle';
+        fitFont(x, nomActivite().toUpperCase(), '700', 40, W - (logo ? 260 : 140));
+        x.textAlign = logo ? 'left' : 'center'; x.fillText(nomActivite().toUpperCase(), logo ? 180 : W / 2, y + 45);
+        // zone photo
+        var top = 180, ph = Math.round(H * (A.format === '1080x1080' ? 0.42 : A.format === '1080x1920' ? 0.5 : 0.45)), pw = W - 120;
+        if (img) {
+          x.save(); rr(x, 60, top, pw, ph, 36); x.clip();
+          var k = Math.max(pw / img.width, ph / img.height), iw = img.width * k, ih = img.height * k;
+          x.drawImage(img, 60 + (pw - iw) / 2, top + (ph - ih) / 2, iw, ih); x.restore();
+        } else {
+          x.fillStyle = clair ? '#ECE7DA' : 'rgba(255,255,255,0.10)'; rr(x, 60, top, pw, ph, 36); x.fill();
+          x.fillStyle = clair ? '#8A8170' : 'rgba(255,255,255,0.6)'; x.textAlign = 'center'; x.font = '500 34px ' + FONT; x.fillText('Ajoute la photo de ton produit', W / 2, top + ph / 2);
+        }
+        if (A.promo) {
+          x.save(); x.translate(W - 120, top + 20); x.rotate(0.12); x.fillStyle = A.modele === 1 ? '#FFFFFF' : c2;
+          fitFont(x, A.promo, '800', 40, 420); var bw = Math.min(460, x.measureText(A.promo).width + 60);
+          rr(x, -bw + 40, -10, bw, 80, 40); x.fill(); x.fillStyle = A.modele === 1 ? c1 : (clair ? '#FFFFFF' : c1); x.textAlign = 'center'; x.fillText(A.promo, -bw / 2 + 40, 30); x.restore();
+        }
+        y = top + ph + 40;
+        x.textAlign = 'center'; x.textBaseline = 'top';
+        if (A.titre) { x.fillStyle = txtCol; fitFont(x, A.titre, '800', 58, W - 120); var tl = wrap(x, A.titre, W - 120).slice(0, 2); tl.forEach(function (l) { x.fillText(l, W / 2, y); y += 68; }); y += 6; }
+        x.fillStyle = accent; fitFont(x, A.nom || 'Mon produit', '700', 50, W - 120); x.fillText(A.nom || 'Mon produit', W / 2, y); y += 66;
+        if (A.desc && A.format !== '1080x1080') { x.fillStyle = clair ? '#3D4A42' : 'rgba(255,255,255,0.85)'; x.font = '400 34px ' + FONT; wrap(x, A.desc, W - 160).slice(0, 2).forEach(function (l) { x.fillText(l, W / 2, y); y += 44; }); y += 10; }
+        // bas : prix + QR
+        var qrS = A.format === '1080x1080' ? 200 : 240, by = H - qrS - 70;
+        if (A.prix) {
+          x.fillStyle = A.modele === 0 ? c2 : (clair ? c1 : '#FFFFFF'); var pt = fcfa(A.prix); fitFont(x, pt, '800', 64, W - qrS - 200);
+          var pwid = x.measureText(pt).width + 60; rr(x, 60, by + 10, pwid, 100, 50); x.fill();
+          x.fillStyle = A.modele === 0 ? c1 : (clair ? '#FFFFFF' : c1); x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText(pt, 90, by + 62);
+        }
+        x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillStyle = txtCol; x.font = '700 36px ' + FONT;
+        x.fillText('📲 Commande sur WhatsApp', 60, by + 160);
+        x.font = '600 34px ' + FONT; x.fillStyle = accent; x.fillText(r.ok ? formatTel() : 'Ajoute ton numéro', 60, by + 210);
+        if (r.ok) { var q = qrCanvas(lienWa(r.intl, msg), qrS, '#000', '#fff'); x.fillStyle = '#fff'; rr(x, W - qrS - 70, by - 10, qrS + 20, qrS + 20, 18); x.fill(); x.imageSmoothingEnabled = false; x.drawImage(q, W - qrS - 60, by); x.imageSmoothingEnabled = true; x.fillStyle = txtCol; x.font = '500 24px ' + FONT; x.textAlign = 'center'; x.fillText('Scanne pour commander', W - qrS / 2 - 60, by + qrS + 36); }
+        if (cb) cb();
+      });
+    });
+  }
+  function rr(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
+
+  // ---- Assistant textes ----
+  var T = { type: 'vente', ton: 'amicale', i: 0, prod: '', prix: '', client: '' };
+  function vTextes() {
+    return header('Assistant textes', true) + '<main>' +
+      bloc('Que veux-tu écrire ?', '<label class="f"><span>Type de texte</span><select id="tx-type">' + Object.keys(MODELES).map(function (k) { return '<option value="' + k + '"' + (k === T.type ? ' selected' : '') + '>' + MODELES[k].label + '</option>'; }).join('') + '</select></label>' +
+        '<div class="seg" id="tx-ton">' + [['professionnelle', 'Pro'], ['amicale', 'Amical'], ['persuasive', 'Persuasif']].map(function (x) { return '<button data-ton="' + x[0] + '" class="' + (T.ton === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+        champ('tx-prod', 'Produit (facultatif)', T.prod, S.profil.produit || 'Ex. Savon au karité') + champ('tx-prix', 'Prix en FCFA (facultatif)', T.prix, '', 'number') + champ('tx-client', 'Prénom du client (relance, fidélisation)', T.client, 'Ex. Fatou')) +
+      '<section class="card"><h3>Ton texte</h3><p class="small">Modifie-le librement avant de le copier.</p>' + txtCopiable('tx-out', genTexte(T.type, T.ton, T.i, { prod: T.prod, prix: T.prix, client: T.client }), 8) + '<button class="btn ghost" id="tx-autre">🔄 Une autre proposition</button></section>' +
+      '<p class="small pad">Ces modèles fonctionnent sans connexion à une IA payante. Évite toujours les fausses promesses de revenus, les fausses promotions et les allégations de santé.</p></main>';
+  }
+
+  // ---- Boutique ----
+  var editId = null;
+  function vBoutique() {
+    var e = S.produits.filter(function (p) { return p.id === editId; })[0] || { nom: '', prix: '', desc: '', photo: '' };
+    return header('Ma mini-boutique', true) + '<main>' +
+      bloc(editId ? 'Modifier le produit' : 'Ajouter un produit', champ('p-nom', 'Nom', e.nom, 'Ex. Savon au karité') + champ('p-prix', 'Prix en FCFA', e.prix, 'Ex. 5000', 'number') + zone('p-desc', 'Description courte', e.desc, 2) + '<label class="f"><span>Photo (pour tes affiches)</span><input type="file" accept="image/*" id="p-photo"></label>' + (e.photo ? '<img class="thumb" src="' + e.photo + '" alt="">' : '') + '<div class="row"><button class="btn" id="p-save">' + (editId ? 'Enregistrer' : 'Ajouter') + '</button>' + (editId ? '<button class="btn ghost" id="p-cancel">Annuler</button>' : '') + '</div>') +
+      bloc('Mes produits (' + S.produits.length + ')', S.produits.length ? '<ul class="list">' + S.produits.map(function (p) {
+        return '<li class="' + (p.cache ? 'muted' : '') + '">' + (p.photo ? '<img src="' + p.photo + '" alt="">' : '<span class="ph">🛍️</span>') + '<div><b>' + esc(p.nom) + '</b><small>' + fcfa(p.prix) + (p.cache ? ' · masqué' : '') + '</small></div><div class="acts"><button data-pedit="' + p.id + '" aria-label="Modifier">✏️</button><button data-phide="' + p.id + '" aria-label="Masquer ou afficher">' + (p.cache ? '👁️' : '🙈') + '</button><button data-pdel="' + p.id + '" aria-label="Supprimer">🗑️</button></div></li>';
+      }).join('') + '</ul>' : '<p class="small">Aucun produit pour l\'instant.</p>') +
+      bloc('Le lien de ma boutique', '<p class="small">Partage ce lien : tes clients voient tes produits et commandent sur WhatsApp, sans créer de compte. Les photos restent sur ton téléphone ; la boutique affiche le nom, le prix et la description.</p><button class="btn" id="b-gen">Générer le lien de ma boutique</button><div id="b-res"></div>') +
+      '</main>';
+  }
+  function vClients() {
+    var st = ['Nouveau prospect', 'Intéressé', 'À relancer', 'Commande confirmée', 'Livré'];
+    var tot = S.clients.reduce(function (s, c) { return s + ((c.statut === 'Commande confirmée' || c.statut === 'Livré') ? (Number(c.montant) || 0) : 0); }, 0);
+    var auj = new Date().toISOString().slice(0, 10);
+    var rel = S.clients.filter(function (c) { return c.relance && c.relance <= auj && c.statut !== 'Livré'; });
+    var cmd = S.clients.filter(function (c) { return c.statut === 'Commande confirmée' || c.statut === 'Livré'; }).length;
+    return header('Mes clients', true) + '<main>' +
+      '<div class="stats"><div><b>' + S.clients.filter(function (c) { return c.statut === 'Nouveau prospect' || c.statut === 'Intéressé' || c.statut === 'À relancer'; }).length + '</b><span>prospects</span></div><div><b>' + cmd + '</b><span>commandes</span></div><div><b>' + fcfa(tot).replace(' FCFA', '') + '</b><span>FCFA vendus</span></div></div>' +
+      (rel.length ? '<section class="card alertc"><h3>🔔 ' + rel.length + ' relance(s) à faire</h3><ul class="plain">' + rel.map(function (c) { return '<li>' + esc(c.nom) + ' — ' + esc(c.produit || '') + '</li>'; }).join('') + '</ul></section>' : '') +
+      bloc('Ajouter un contact', champ('c-nom', 'Nom', '', 'Ex. Fatou') + champ('c-tel', 'Téléphone (facultatif)', '', '', 'tel') + champ('c-prod', 'Produit', '', '') + champ('c-mt', 'Montant en FCFA', '', '', 'number') + '<label class="f"><span>Statut</span><select id="c-st">' + st.map(function (s) { return '<option>' + s + '</option>'; }).join('') + '</select></label>' + champ('c-rel', 'Date de relance', '', '', 'date') + '<button class="btn" id="c-add">Ajouter</button>') +
+      bloc('Mes contacts (' + S.clients.length + ')', S.clients.length ? '<ul class="list">' + S.clients.map(function (c) {
+        return '<li><div><b>' + esc(c.nom) + '</b><small>' + esc(c.produit || '') + (c.montant ? ' · ' + fcfa(c.montant) : '') + (c.relance ? ' · relance ' + esc(c.relance) : '') + '</small><select data-cst="' + c.id + '">' + st.map(function (s) { return '<option' + (s === c.statut ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></div><div class="acts">' + (c.tel ? '<a href="' + esc(lienWa(numeroInternational(S.profil.pays, c.tel).intl || c.tel.replace(/\D/g, ''), genTexte('relance', 'amicale', 0, { client: c.nom, prod: c.produit }))) + '" target="_blank" rel="noopener" aria-label="Relancer sur WhatsApp">💬</a>' : '') + '<button data-cdel="' + c.id + '" aria-label="Supprimer">🗑️</button></div></li>';
+      }).join('') + '</ul>' : '<p class="small">Note ici chaque personne intéressée.</p>') + '</main>';
+  }
+  function vDefi() {
+    var dp = defiProgress();
+    return header('Mon défi 7 jours', true) + '<main><section class="card"><div class="bar"><i style="width:' + dp.pct + '%"></i></div><p class="small">' + dp.ok + ' / ' + dp.tot + ' tâches · ' + dp.pct + ' %</p></section>' +
+      DEFI.map(function (j, i) {
+        var fini = j.taches.every(function (_, k) { return S.defi[i + '-' + k]; });
+        return '<section class="card' + (fini ? ' done' : '') + '"><h3>Jour ' + (i + 1) + ' · ' + esc(j.t) + (fini ? ' ✅' : '') + '</h3>' + j.taches.map(function (t, k) { return '<label class="chk"><input type="checkbox" data-defi="' + i + '-' + k + '"' + (S.defi[i + '-' + k] ? ' checked' : '') + '> ' + esc(t) + '</label>'; }).join('') + '<p class="tip">💡 ' + esc(j.conseil) + '</p><a class="btn ghost" href="#/' + j.go + '">Ouvrir l\'outil</a></section>';
+      }).join('') + '</main>';
+  }
+  function vParametres() {
+    return header('Paramètres', true) + '<main>' +
+      bloc('Installer sur mon téléphone', '<ol class="steps"><li>Ouvre cette page dans <b>Chrome</b>.</li><li>Touche le menu <b>⋮</b> en haut à droite.</li><li>Choisis <b>« Ajouter à l\'écran d\'accueil »</b>.</li></ol><p class="small">L\'icône apparaît sur ton téléphone, sans passer par le Play Store.</p>') +
+      bloc('Mes informations', '<a class="btn sec" href="#/demarrage">Modifier mon profil</a>') +
+      bloc('Sauvegarde', '<p class="small">Tes données sont sur ce téléphone. Fais une sauvegarde pour les garder en cas de changement de téléphone.</p><button class="btn sec" id="s-exp">⬇️ Télécharger ma sauvegarde</button><label class="f"><span>Restaurer une sauvegarde</span><input type="file" accept="application/json,.json" id="s-imp"></label>') +
+      bloc('Confidentialité et conditions', '<p class="small">AXENDIA IA START enregistre tes informations uniquement sur ton téléphone. Aucune donnée n\'est envoyée à AXENDIA IA. Le lien de ta boutique contient seulement le nom de ton activité, ta ville, ton numéro WhatsApp et tes produits visibles. Tu restes responsable de tes publications : pas de fausses promesses, pas d\'allégations de santé, pas de messages en masse non sollicités.</p>') +
+      bloc('Effacer mes données', '<button class="btn danger" id="s-del">🗑️ Tout effacer sur ce téléphone</button>') +
+      '<p class="small pad">AXENDIA IA START · version 1 · Élever les valeurs, bâtir l\'avenir.</p></main>';
+  }
+
+  // ---- Boutique publique ----
+  function vBoutiquePublique(d) {
+    var items = d.p || [];
+    return '<main class="shop"><section class="hero"><div class="big">' + esc(d.n) + '</div>' + (d.s ? '<p>' + esc(d.s) + '</p>' : '') + (d.v2 ? '<p class="small light">📍 ' + esc(d.v2) + '</p>' : '') + '</section>' +
+      (d.d ? '<section class="card"><p>' + esc(d.d) + '</p></section>' : '') +
+      (items.length ? items.map(function (p, i) {
+        var msg = 'Bonjour, je suis intéressé(e) par votre produit ' + p.n + ' proposé à ' + fcfa(p.x) + '. Est-il disponible ?';
+        return '<section class="card prod"><h3>' + esc(p.n) + '</h3><div class="price">' + fcfa(p.x) + '</div>' + (p.d ? '<p>' + esc(p.d) + '</p>' : '') + (d.t ? '<a class="btn wa" data-order="' + i + '" href="' + esc(lienWa(d.t, msg)) + '" target="_blank" rel="noopener">💬 Commander sur WhatsApp</a>' : '<p class="small">Numéro WhatsApp non renseigné.</p>') + '</section>';
+      }).join('') : '<section class="card"><p>Aucun produit pour le moment.</p></section>') +
+      '<p class="small pad">Boutique créée avec AXENDIA IA START</p></main>';
+  }
+
+  // ---------- routeur ----------
+  var VUES = { accueil: vAccueil, demarrage: vDemarrage, activite: vActivite, whatsapp: vWhatsapp, facebook: vFacebook, affiches: vAffiches, textes: vTextes, boutique: vBoutique, clients: vClients, defi: vDefi, parametres: vParametres };
+  function route() {
+    var h = location.hash || '';
+    var app = $('#app');
+    var m = h.match(/^#?shop=([A-Za-z0-9_-]+)/) || h.match(/[#&]shop=([A-Za-z0-9_-]+)/);
+    if (m) {
+      document.body.className = 'public';
+      decoderBoutique(m[1]).then(function (d) { app.innerHTML = vBoutiquePublique(d); document.title = d.n + ' — Boutique'; }, function () { app.innerHTML = '<main class="shop"><section class="card"><p>Ce lien de boutique est incomplet ou abîmé. Demande au vendeur de te le renvoyer.</p></section></main>'; });
+      return;
+    }
+    document.body.className = '';
+    var v = h.replace(/^#\/?/, '') || 'accueil';
+    if (!S.consent) v = 'consent';
+    else if (!S.profil.prenom && v !== 'demarrage') v = 'demarrage';
+    app.innerHTML = v === 'consent' ? vConsent() : (VUES[v] || vAccueil)();
+    window.scrollTo(0, 0);
+    apres(v);
+  }
+  function apres(v) {
+    if (v === 'whatsapp' && numOk().ok) dessinerQRWa();
+    if (v === 'affiches') majAffiche();
+  }
+  function dessinerQRWa() {
+    var el = $('#w-qr'), l = $('#w-lien'); if (!el || !l) return;
+    el.innerHTML = ''; var c = qrCanvas(l.value, 480); c.className = 'qrimg'; el.appendChild(c);
+  }
+  var afT;
+  function majAffiche() {
+    clearTimeout(afT);
+    afT = setTimeout(function () { var c = $('#af-canvas'); if (c) dessinerAffiche(c); var t = $('#af-texte'); if (t) t.value = texteAffiche(); }, 120);
+  }
+
+  // ---------- événements ----------
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('button, a'); if (!t) return;
+    var d = t.dataset;
+    if (t.id === 'go-start') { if (!$('#cs').checked) return toast('Coche la case pour continuer'); S.consent = true; save(); location.hash = '#/demarrage'; route(); return; }
+    if (t.id === 'd-save') {
+      var p = S.profil; p.prenom = $('#d-prenom').value.trim(); p.nom = $('#d-nom').value.trim(); p.activite = $('#d-activite').value.trim(); p.secteur = $('#d-secteur').value; p.produit = $('#d-produit').value.trim(); p.pays = $('#d-pays').value; p.tel = $('#d-tel').value.trim(); p.ville = $('#d-ville').value.trim();
+      if (!p.prenom) return toast('Indique au moins ton prénom');
+      if (p.tel && !numOk().ok) return toast('Numéro WhatsApp incomplet : vérifie-le');
+      save(); toast('Enregistré ✔'); location.hash = p.activite ? '#/accueil' : '#/activite'; return;
+    }
+    if (d.regen) { gi += 1; route(); return; }
+    if (d.nom) { $('#a-nom').value = d.nom; return; }
+    if (d.slogan) { $('#a-slogan').value = d.slogan; return; }
+    if (d.gen) {
+      syncAct();
+      var g = { description: genDescription, cible: genCible, argument: genArgument, offre: genOffre }[d.gen]();
+      $('#a-' + d.gen).value = g; return;
+    }
+    if (t.id === 'a-save') { syncAct(); save(); toast('Activité enregistrée ✔'); location.hash = '#/accueil'; return; }
+    if (d.copy) { copier($('#' + d.copy).value); return; }
+    if (d.copyval) { copier($('#' + d.copyval).value); return; }
+    if (d.share) {
+      var txt = $('#' + d.share).value;
+      if (navigator.share) navigator.share({ text: txt }).catch(function () {}); else window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+      return;
+    }
+    if (t.id === 'w-gen') {
+      S.profil.pays = $('#w-pays').value; S.profil.tel = $('#w-tel').value.trim();
+      var r = numOk(); if (!r.ok) { $('#w-telmsg').textContent = '⚠️ Numéro incomplet : ' + r.attendu + ' chiffres attendus (tu en as ' + r.local.length + ')'; return; }
+      save(); $('#w-telmsg').textContent = '✅ Numéro valide : +' + r.intl;
+      $('#w-res').innerHTML = resLien(lienWa(r.intl, $('#w-msg').value.trim())); dessinerQRWa(); return;
+    }
+    if (t.id === 'w-qrdl') { var cv = $('#w-qr canvas'); if (cv) telecharger(cv, 'qr-whatsapp.png'); return; }
+    if (t.id === 'fb-save') { S.fb.lien = $('#fb-lien').value.trim(); save(); toast('Lien enregistré ✔'); route(); return; }
+    if (d.fmt) { A.format = d.fmt; t.parentNode.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b === t); }); majAffiche(); return; }
+    if (d.mod) { A.modele = +d.mod; t.parentNode.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b === t); }); majAffiche(); return; }
+    if (d.pal) { var pl = PALETTES[+d.pal]; A.c1 = pl[0]; A.c2 = pl[1]; majAffiche(); return; }
+    if (t.id === 'af-dl') { var ca = $('#af-canvas'); dessinerAffiche(ca, function () { telecharger(ca, 'affiche-' + (A.nom || 'produit').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + A.format + '.png'); S.compteurs.affiches++; save(); toast('Affiche téléchargée ✔'); }); return; }
+    if (d.ton) { T.ton = d.ton; syncTx(); route(); return; }
+    if (t.id === 'tx-autre') { T.i++; syncTx(); $('#tx-out').value = genTexte(T.type, T.ton, T.i, { prod: T.prod, prix: T.prix, client: T.client }); return; }
+    if (t.id === 'p-save') {
+      var nom = $('#p-nom').value.trim(), prix = $('#p-prix').value; if (!nom) return toast('Donne un nom au produit');
+      if (prix === '' || Number(prix) < 0) return toast('Indique un prix en FCFA');
+      if (editId) { var pe = S.produits.filter(function (x) { return x.id === editId; })[0]; pe.nom = nom; pe.prix = Number(prix); pe.desc = $('#p-desc').value.trim(); if (pendingPhoto) pe.photo = pendingPhoto; }
+      else S.produits.push({ id: uid(), nom: nom, prix: Number(prix), desc: $('#p-desc').value.trim(), photo: pendingPhoto || '', cache: false });
+      pendingPhoto = ''; editId = null; save(); toast('Produit enregistré ✔'); route(); return;
+    }
+    if (t.id === 'p-cancel') { editId = null; pendingPhoto = ''; route(); return; }
+    if (d.pedit) { editId = d.pedit; route(); return; }
+    if (d.phide) { S.produits.forEach(function (p) { if (p.id === d.phide) p.cache = !p.cache; }); save(); route(); return; }
+    if (d.pdel) { if (confirm('Supprimer ce produit ?')) { S.produits = S.produits.filter(function (p) { return p.id !== d.pdel; }); save(); route(); } return; }
+    if (t.id === 'b-gen') {
+      if (!numOk().ok) return toast('Ajoute d\'abord ton numéro WhatsApp (Démarrage)');
+      if (!S.produits.filter(function (p) { return !p.cache; }).length) return toast('Ajoute au moins un produit visible');
+      encoderBoutique(donneesBoutique()).then(function (code) {
+        var url = baseUrl() + '#shop=' + code;
+        $('#b-res').innerHTML = '<div class="res"><input class="out1" id="b-lien" readonly value="' + esc(url) + '"><div class="row"><button class="btn sec" data-copyval="b-lien">📋 Copier</button><a class="btn sec" href="' + esc(url) + '" target="_blank" rel="noopener">👀 Voir</a></div><div class="qr" id="b-qr"></div><button class="btn sec" id="b-qrdl">⬇️ QR code de ma boutique</button><p class="small">Si tu modifies tes produits, génère un nouveau lien.</p></div>';
+        var c = qrCanvas(url, 480); c.className = 'qrimg'; $('#b-qr').appendChild(c);
+      });
+      return;
+    }
+    if (t.id === 'b-qrdl') { var cb = $('#b-qr canvas'); if (cb) telecharger(cb, 'qr-boutique.png'); return; }
+    if (t.id === 'c-add') {
+      var n = $('#c-nom').value.trim(); if (!n) return toast('Indique un nom');
+      S.clients.unshift({ id: uid(), nom: n, tel: $('#c-tel').value.trim(), produit: $('#c-prod').value.trim(), montant: Number($('#c-mt').value) || 0, statut: $('#c-st').value, relance: $('#c-rel').value });
+      save(); toast('Contact ajouté ✔'); route(); return;
+    }
+    if (d.cdel) { if (confirm('Supprimer ce contact ?')) { S.clients = S.clients.filter(function (c) { return c.id !== d.cdel; }); save(); route(); } return; }
+    if (t.id === 's-exp') {
+      var b = new Blob([JSON.stringify(S)], { type: 'application/json' }), a = document.createElement('a');
+      a.href = URL.createObjectURL(b); a.download = 'axendia-start-sauvegarde.json'; document.body.appendChild(a); a.click(); a.remove(); return;
+    }
+    if (t.id === 's-del') { if (confirm('Effacer toutes tes données sur ce téléphone ? Cette action est définitive.')) { S = blank(); try { localStorage.removeItem(KEY); } catch (er) {} mem = null; location.hash = ''; route(); } return; }
+  });
+  var pendingPhoto = '';
+  document.addEventListener('change', function (e) {
+    var t = e.target, d = t.dataset;
+    if (t.id === 'd-logo' && t.files[0]) lireImage(t.files[0], 300, function (u) { S.profil.logo = u; save(); toast('Logo ajouté ✔'); });
+    if (t.id === 'p-photo' && t.files[0]) lireImage(t.files[0], 900, function (u) { pendingPhoto = u; toast('Photo prête ✔'); });
+    if (t.id === 'af-photo' && t.files[0]) lireImage(t.files[0], 1080, function (u) { A.photo = u; majAffiche(); });
+    if (t.id === 'af-prod') { if (t.value) chargerProduitAffiche(t.value); else { A.prodId = ''; A.nom = ''; A.prix = ''; A.desc = ''; A.photo = ''; } route(); }
+    if (t.id === 'tx-type') { T.type = t.value; T.i = 0; syncTx(); route(); }
+    if (d.defi) { S.defi[d.defi] = t.checked; save(); route(); }
+    if (d.cst) { S.clients.forEach(function (c) { if (c.id === d.cst) c.statut = t.value; }); save(); route(); }
+    if (t.id === 's-imp' && t.files[0]) {
+      var r = new FileReader(); r.onload = function () { try { var o = JSON.parse(r.result); if (!o.profil) throw 0; S = o; save(); toast('Sauvegarde restaurée ✔'); location.hash = '#/accueil'; route(); } catch (er) { toast('Fichier de sauvegarde invalide'); } }; r.readAsText(t.files[0]);
+    }
+  });
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (/^af-(nom|prix|desc|promo|titre)$/.test(t.id)) { A[t.id.slice(3)] = t.value; majAffiche(); }
+    if (t.id === 'd-tel' || t.id === 'd-pays') {
+      var r = numeroInternational($('#d-pays').value, $('#d-tel').value);
+      $('#d-telmsg').textContent = !$('#d-tel').value ? '' : (r.ok ? '✅ Numéro valide : +' + r.intl : '⏳ ' + r.local.length + ' / ' + r.attendu + ' chiffres');
+    }
+  });
+  function syncAct() {
+    S.profil.activite = $('#a-nom').value.trim(); S.act.slogan = $('#a-slogan').value.trim();
+    ['description', 'cible', 'argument', 'offre'].forEach(function (k) { S.act[k] = $('#a-' + k).value.trim(); });
+  }
+  function syncTx() { var p = $('#tx-prod'); if (p) { T.prod = p.value.trim(); T.prix = $('#tx-prix').value; T.client = $('#tx-client').value.trim(); } }
+
+  window.addEventListener('hashchange', route);
+  route();
+  window.__AX = { state: function () { return S; }, numeroInternational: numeroInternational, lienWa: lienWa, encoderBoutique: encoderBoutique, decoderBoutique: decoderBoutique };
+})();
+</script>
+</body>
+</html>

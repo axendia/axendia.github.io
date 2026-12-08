@@ -6,7 +6,7 @@
  * y a du réseau), cache en secours ; cache d'abord pour icônes et manifest.
  * Changer VERSION à chaque mise en ligne pour purger l'ancien cache.
  */
-const VERSION = 'axendia-v1.1.0';
+const VERSION = 'axendia-v1.2.0';
 const PRECACHE = [
   './',
   './index.html',
